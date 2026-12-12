@@ -1,0 +1,2778 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/vehicle/drift_car.gd" id="1_ccv6w"]
+[ext_resource type="Script" path="res://src/vehicle/vehicle_visuals.gd" id="2_3v6fk"]
+[ext_resource type="Script" path="res://src/vehicle/chassis_rig.gd" id="3_anitn"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_10.res" id="4_tdyfm"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_23.res" id="5_mkmbc"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_9.res" id="6_dgn17"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_22.res" id="7_g56ow"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_15.res" id="8_k64fr"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_16.res" id="9_4duxg"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_17.res" id="10_54spn"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_18.res" id="11_51glj"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_19.res" id="12_8lwc7"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_20.res" id="13_d7yen"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_21.res" id="14_0ommh"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_13.res" id="15_l1s5p"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_14.res" id="16_t6ns1"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_11.res" id="17_t8651"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_12.res" id="18_so78c"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_24.res" id="19_qx8bc"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_25.res" id="20_x3sya"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_0.res" id="21_54frq"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_2.res" id="22_c1xyv"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_4.res" id="23_btfs6"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_5.res" id="24_346f2"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_6.res" id="25_gprlm"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_3.res" id="26_nabpq"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_8.res" id="27_iss7p"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_1.res" id="28_41crx"]
+[ext_resource type="ArrayMesh" path="res://data/vehicles/muscle_car/part_7.res" id="29_occkn"]
+[ext_resource type="Script" path="res://src/vehicle/vehicle_vfx.gd" id="30_80noc"]
+[ext_resource type="Texture2D" path="res://data/vehicles/muscle_car/skid_tread_texture.res" id="31_t52k4"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_uuxa2"]
+friction = 0.01
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pxdlv"]
+size = Vector3(1.96, 0.68, 4.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qw5vn"]
+resource_local_to_scene = true
+cull_mode = 2
+albedo_color = Color(0.32941177, 0.35686275, 0.40784314, 1)
+metallic = 0.22
+roughness = 0.58
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mek4p"]
+resource_local_to_scene = true
+cull_mode = 2
+albedo_color = Color(0.9764706, 0.4509804, 0.08627451, 1)
+metallic = 0.12
+roughness = 0.46
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f3c2d"]
+resource_local_to_scene = true
+cull_mode = 2
+albedo_color = Color(1, 0.16470589, 0.16470589, 1)
+emission_enabled = true
+emission = Color(1, 0.16470589, 0.16470589, 1)
+emission_energy_multiplier = 1.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pmw3i"]
+cull_mode = 2
+albedo_color = Color(0.09411765, 0.1254902, 0.17254902, 1)
+metallic = 0.72
+roughness = 0.1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kflso"]
+albedo_color = Color(0.16470589, 0.18431373, 0.21960784, 1)
+metallic = 0.38
+roughness = 0.64
+
+[sub_resource type="BoxMesh" id="BoxMesh_gwhx6"]
+size = Vector3(1.52, 0.08, 3.36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rccvg"]
+size = Vector3(1.42, 0.07, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bp1qd"]
+size = Vector3(1.44, 0.08, 0.52)
+
+[sub_resource type="BoxMesh" id="BoxMesh_x2qmh"]
+size = Vector3(0.28, 0.2, 1.72)
+
+[sub_resource type="BoxMesh" id="BoxMesh_v6ucr"]
+size = Vector3(1.36, 0.44, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mu4y6"]
+size = Vector3(1.32, 0.4, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_061as"]
+albedo_color = Color(0.50980395, 0.54509807, 0.59607846, 1)
+metallic = 0.58
+roughness = 0.46
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fewr6"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 1.4
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_86frn"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 1.44
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mr73i"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.64
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2wj5j"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.29120436
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x10pg"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.22803509
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k3x8q"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0lo46"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27495447
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5tuy5"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2800001
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x1law"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.2749545
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2fisw"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ev71r"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34tfj"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nv88b"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bpo64"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2i08l"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1gt40"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.2749545
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q683s"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2800001
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t6lhm"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27495447
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_scpcb"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_q6iry"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c4jlg"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g3eic"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8g2rc"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oira6"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.64
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cryuv"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.29120436
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c6buo"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.22803509
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_21toj"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fry0e"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27495447
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jl35o"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2800001
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4vj8b"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.2749545
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ye51n"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wkrsu"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xaweo"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5t4ug"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_isupf"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_6hnj6"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jq1u6"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.2749545
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o3spu"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.2800001
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2gvrv"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27495447
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u1oij"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.32984847
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_83ii4"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mhhrf"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.21725559
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kk7m1"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n0ydx"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.24413112
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fxtlb"]
+top_radius = 0.042
+bottom_radius = 0.042
+height = 1.1445524
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_uc3ee"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vsjg4"]
+top_radius = 0.042
+bottom_radius = 0.042
+height = 1.0447966
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l5yng"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.46389657
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_h3334"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.6526867
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dqeq1"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 1.2000417
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tpgdq"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.59067756
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vt2w1"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.4617359
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ueejq"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.3231099
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3joss"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.56753856
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2ert5"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.6283311
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5cdnm"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.7641989
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eg15o"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.4804165
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sxpfw"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.66158897
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_65qbo"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t7srr"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.48010418
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lvkl5"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.43657756
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lpopr"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.1282287
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0c624"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.40000004
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bqpnm"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.7499333
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_k8j7g"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.610901
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bck3i"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.2925943
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qgrh4"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.2924782
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3rcbn"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.34132105
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mk1yk"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.341321
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hvlf0"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.28284273
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qn1tp"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.54
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8td2a"]
+albedo_color = Color(0.8509804, 0.46666667, 0.21176471, 1)
+metallic = 0.58
+roughness = 0.42
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mfkui"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.33346665
+radial_segments = 6
+rings = 1
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_266q2"]
+albedo_color = Color(0.72156864, 0.7607843, 0.80784315, 1)
+metallic = 0.85
+roughness = 0.3
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_56wlf"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u1f07"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.34132105
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vs1uj"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.341321
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1ailp"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.28284273
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rjoqc"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.54
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tview"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.38935846
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x4inp"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3kkdp"]
+albedo_color = Color(0.6392157, 0.69411767, 0.7607843, 1)
+metallic = 0.72
+roughness = 0.38
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b8tau"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c84cy"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 1.0748489
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qo7xa"]
+top_radius = 0.042
+bottom_radius = 0.042
+height = 1.1445524
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ukj4e"]
+top_radius = 0.045
+bottom_radius = 0.045
+height = 1.2
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3gxwk"]
+top_radius = 0.042
+bottom_radius = 0.042
+height = 1.0447966
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x0ivd"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.46389657
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vp3fr"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.6526867
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sm845"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 1.2000417
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7jj35"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.59067756
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x7glg"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.4617359
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1yqao"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.3231099
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hm8by"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.56753856
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_51mvj"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.6283311
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iicss"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.7641989
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4im4r"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.4804165
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3rmgo"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.66158897
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_o3ipn"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_x8sa7"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.48010418
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8fl0b"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.43657756
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8vg5c"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.1282287
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ndwko"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.40000004
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vhxid"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.7499333
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_l6176"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.610901
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_43kjr"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.2925943
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_323v7"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 1.2924782
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lajlv"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.34132105
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rjsii"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.341321
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ma8d1"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.28284273
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_byc3n"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.54
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_d22sd"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.33346665
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_w1xr0"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m8b0a"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.34132105
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3qalg"]
+top_radius = 0.024
+bottom_radius = 0.024
+height = 0.341321
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_chuav"]
+top_radius = 0.02
+bottom_radius = 0.02
+height = 0.28284273
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_erf82"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 0.54
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_tselw"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 0.38935846
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cnyvg"]
+top_radius = 0.19
+bottom_radius = 0.19
+height = 0.04
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vn0we"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.7
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vws1t"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 1.0748489
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fig4s"]
+top_radius = 0.044
+bottom_radius = 0.044
+height = 0.5635601
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_014k8"]
+top_radius = 0.044
+bottom_radius = 0.044
+height = 0.5635601
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i4qnp"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.5433231
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_j3vfa"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 0.5433231
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8flo5"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5jeda"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.28
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vqerj"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cchvw"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 1.0
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_npiqq"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.2206556
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_eflky"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.2206556
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ohghk"]
+top_radius = 0.034
+bottom_radius = 0.034
+height = 1.3
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t8nit"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.4620876
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1q5s8"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.4620876
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0ixgx"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 1.08
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0um08"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.16
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7no0p"]
+top_radius = 0.044
+bottom_radius = 0.044
+height = 1.16
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_6pg10"]
+size = Vector3(0.46, 0.34, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0w381"]
+size = Vector3(0.22, 0.16, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_0bni5"]
+size = Vector3(0.22, 0.16, 0.62)
+
+[sub_resource type="BoxMesh" id="BoxMesh_urlvs"]
+size = Vector3(0.3, 0.14, 0.56)
+
+[sub_resource type="BoxMesh" id="BoxMesh_npytu"]
+size = Vector3(0.96, 0.34, 0.14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_qto4p"]
+size = Vector3(1.16, 0.08, 0.16)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_75mc0"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rsyc8"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.28089148
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_skyvv"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.25377154
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_oxj7n"]
+size = Vector3(0.26, 0.16, 0.18)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_7b223"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27276364
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_g0iyk"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.26153398
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_678iu"]
+size = Vector3(0.06, 0.34, 0.86)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_f3cq5"]
+top_radius = 0.15
+bottom_radius = 0.15
+height = 0.06
+radial_segments = 10
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5t3cl"]
+top_radius = 0.032
+bottom_radius = 0.032
+height = 0.28089148
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dfdkb"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.25377154
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_36f2m"]
+size = Vector3(0.26, 0.16, 0.18)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jb2hj"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.27276364
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_cc3is"]
+top_radius = 0.028
+bottom_radius = 0.028
+height = 0.26153398
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_03y6l"]
+size = Vector3(0.06, 0.34, 0.86)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_onc2r"]
+top_radius = 0.036
+bottom_radius = 0.036
+height = 1.24
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_f3yur"]
+size = Vector3(0.36, 0.26, 0.32)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u7123"]
+size = Vector3(0.66, 0.28, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5k50"]
+albedo_color = Color(0.21960784, 0.7411765, 0.972549, 1)
+metallic = 0.45
+roughness = 0.32
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5u23v"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.52
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_eu8tm"]
+size = Vector3(0.06, 0.34, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ejnyq"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.27568093
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_61ksb"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.30331498
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rjfrv"]
+top_radius = 0.09
+bottom_radius = 0.09
+height = 0.52
+radial_segments = 10
+
+[sub_resource type="BoxMesh" id="BoxMesh_uh5l0"]
+size = Vector3(0.06, 0.34, 0.72)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vbmk5"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.27568093
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_t8jod"]
+top_radius = 0.03
+bottom_radius = 0.03
+height = 0.30331498
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vmm3g"]
+top_radius = 0.038
+bottom_radius = 0.038
+height = 1.28
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_oily6"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.227029
+radial_segments = 6
+rings = 1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sv85r"]
+top_radius = 0.026
+bottom_radius = 0.026
+height = 1.227029
+radial_segments = 6
+rings = 1
+
+[sub_resource type="BoxMesh" id="BoxMesh_81xml"]
+size = Vector3(0.84, 0.18, 0.22)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nss67"]
+size = Vector3(1.18, 0.22, 0.28)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_md4q3"]
+albedo_color = Color(0.1254902, 0.14117648, 0.17254902, 1)
+metallic = 0.05
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_6onjq"]
+size = Vector3(0.38, 0.1, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1q6ja"]
+size = Vector3(0.36, 0.58, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dcpqr"]
+size = Vector3(0.06, 0.36, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k8lqw"]
+size = Vector3(0.06, 0.36, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m0cdy"]
+size = Vector3(0.38, 0.1, 0.44)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1h5be"]
+size = Vector3(0.36, 0.58, 0.09)
+
+[sub_resource type="BoxMesh" id="BoxMesh_g4buk"]
+size = Vector3(0.06, 0.36, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wtcq4"]
+size = Vector3(0.06, 0.36, 0.18)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4gxd3"]
+top_radius = 0.022
+bottom_radius = 0.022
+height = 0.29732138
+radial_segments = 6
+rings = 1
+
+[sub_resource type="TorusMesh" id="TorusMesh_x01wh"]
+inner_radius = 0.11
+outer_radius = 0.14
+rings = 12
+ring_segments = 6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vlpfd"]
+transparency = 1
+albedo_color = Color(1, 0.7176471, 0.011764706, 0.85)
+emission_enabled = true
+emission = Color(0.9843137, 0.52156866, 0, 1)
+emission_energy_multiplier = 4.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fsevo"]
+top_radius = 0.02
+bottom_radius = 0.11
+height = 0.78
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xuviv"]
+top_radius = 0.02
+bottom_radius = 0.11
+height = 0.78
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2hhcx"]
+cull_mode = 2
+albedo_color = Color(0.47843137, 0.3882353, 0.2627451, 1)
+metallic = 0.55
+roughness = 0.48
+
+[sub_resource type="Gradient" id="Gradient_wr0m1"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.98, 0.99, 1, 0.78, 0.92, 0.94, 0.97, 0.42, 0.88, 0.9, 0.94, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_m05y4"]
+gradient = SubResource("Gradient_wr0m1")
+
+[sub_resource type="Curve" id="Curve_f3xo3"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8o5n3"]
+curve = SubResource("Curve_f3xo3")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_32hv7"]
+direction = Vector3(0, 0.55, 1)
+spread = 34.0
+initial_velocity_min = 1.6
+initial_velocity_max = 4.6
+gravity = Vector3(0, 1.6, 0)
+damping_min = 1.2
+damping_max = 2.4
+scale_min = 0.55
+scale_max = 1.35
+scale_curve = SubResource("CurveTexture_8o5n3")
+color_ramp = SubResource("GradientTexture1D_m05y4")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nbs8b"]
+transparency = 1
+vertex_color_use_as_albedo = true
+proximity_fade_enabled = true
+proximity_fade_distance = 1.6
+distance_fade_mode = 1
+distance_fade_min_distance = 2.4
+distance_fade_max_distance = 6.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_pdghs"]
+material = SubResource("StandardMaterial3D_nbs8b")
+radius = 0.38
+height = 0.76
+radial_segments = 8
+rings = 5
+
+[sub_resource type="Gradient" id="Gradient_4i6w8"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.98, 0.99, 1, 0.78, 0.92, 0.94, 0.97, 0.42, 0.88, 0.9, 0.94, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_7t0ih"]
+gradient = SubResource("Gradient_4i6w8")
+
+[sub_resource type="Curve" id="Curve_4uhm5"]
+_data = [Vector2(0, 0.35), 0.0, 0.0, 0, 0, Vector2(0.35, 1), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_gig40"]
+curve = SubResource("Curve_4uhm5")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_wpnrh"]
+direction = Vector3(0, 0.55, 1)
+spread = 34.0
+initial_velocity_min = 1.6
+initial_velocity_max = 4.6
+gravity = Vector3(0, 1.6, 0)
+damping_min = 1.2
+damping_max = 2.4
+scale_min = 0.55
+scale_max = 1.35
+scale_curve = SubResource("CurveTexture_gig40")
+color_ramp = SubResource("GradientTexture1D_7t0ih")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q3aom"]
+transparency = 1
+vertex_color_use_as_albedo = true
+proximity_fade_enabled = true
+proximity_fade_distance = 1.6
+distance_fade_mode = 1
+distance_fade_min_distance = 2.4
+distance_fade_max_distance = 6.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_gdl5y"]
+material = SubResource("StandardMaterial3D_q3aom")
+radius = 0.38
+height = 0.76
+radial_segments = 8
+rings = 5
+
+[sub_resource type="Gradient" id="Gradient_e3kvc"]
+offsets = PackedFloat32Array(0, 0.35, 0.75, 1)
+colors = PackedColorArray(1, 1, 0.92, 1, 1, 0.8, 0.18, 1, 1, 0.36, 0.04, 0.85, 0.8, 0.12, 0, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_1kcx7"]
+gradient = SubResource("Gradient_e3kvc")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_pwgcy"]
+resource_local_to_scene = true
+particle_flag_align_y = true
+direction = Vector3(0, 0.65, 0)
+spread = 58.0
+initial_velocity_min = 10.0
+initial_velocity_max = 26.0
+gravity = Vector3(0, -28, 0)
+damping_min = 1.5
+damping_max = 3.0
+scale_min = 0.7
+scale_max = 1.6
+color_ramp = SubResource("GradientTexture1D_1kcx7")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jutv2"]
+transparency = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_fhfjm"]
+material = SubResource("StandardMaterial3D_jutv2")
+size = Vector3(0.085, 0.72, 0.085)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2km1u"]
+transparency = 1
+shading_mode = 0
+albedo_color = Color(1, 0.92, 0.55, 0.9)
+
+[sub_resource type="SphereMesh" id="SphereMesh_m2rb8"]
+radius = 0.55
+height = 1.1
+radial_segments = 10
+rings = 6
+
+[sub_resource type="Gradient" id="Gradient_2ai8b"]
+offsets = PackedFloat32Array(0, 0.55, 1)
+colors = PackedColorArray(0.55, 0.57, 0.62, 0.36, 0.65, 0.68, 0.72, 0.18, 0.75, 0.78, 0.82, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_vmw0a"]
+gradient = SubResource("Gradient_2ai8b")
+
+[sub_resource type="Curve" id="Curve_7mvia"]
+_data = [Vector2(0, 0.3), 0.0, 0.0, 0, 0, Vector2(0.5, 0.75), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_cmpei"]
+curve = SubResource("Curve_7mvia")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_kl6or"]
+direction = Vector3(0.15, 1, 0.45)
+spread = 18.0
+initial_velocity_min = 1.2
+initial_velocity_max = 2.6
+gravity = Vector3(0, 1.4, 0)
+damping_min = 0.9
+damping_max = 1.6
+scale_min = 0.4
+scale_max = 0.85
+scale_curve = SubResource("CurveTexture_cmpei")
+color_ramp = SubResource("GradientTexture1D_vmw0a")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_otdtb"]
+transparency = 1
+vertex_color_use_as_albedo = true
+distance_fade_mode = 1
+distance_fade_min_distance = 2.0
+distance_fade_max_distance = 4.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_tinur"]
+material = SubResource("StandardMaterial3D_otdtb")
+radius = 0.15
+height = 0.3
+radial_segments = 8
+rings = 4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_68u61"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("31_t52k4")
+
+[node name="DriftCar" type="RigidBody3D" unique_id=417229083]
+collision_layer = 4
+collision_mask = 15
+mass = 1450.0
+physics_material_override = SubResource("PhysicsMaterial_uuxa2")
+center_of_mass_mode = 1
+center_of_mass = Vector3(0, -0.22, 0)
+can_sleep = false
+continuous_cd = true
+contact_monitor = true
+max_contacts_reported = 8
+linear_damp = 0.05
+angular_damp = 0.35
+script = ExtResource("1_ccv6w")
+
+[node name="ChassisCollider" type="CollisionShape3D" parent="." unique_id=279807757]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+shape = SubResource("BoxShape3D_pxdlv")
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=1477730988]
+script = ExtResource("2_3v6fk")
+body_material = SubResource("StandardMaterial3D_qw5vn")
+accent_material = SubResource("StandardMaterial3D_mek4p")
+brake_light_material = SubResource("StandardMaterial3D_f3c2d")
+
+[node name="ChassisPivot" type="Node3D" parent="VisualRoot" unique_id=742284337]
+
+[node name="ChassisCore" type="Node3D" parent="VisualRoot/ChassisPivot" unique_id=683151289]
+script = ExtResource("3_anitn")
+
+[node name="ItemHardpoints" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore" unique_id=1186195958]
+
+[node name="socket_front_bumper" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=112234513]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.42, -1.85)
+
+[node name="Mount_part_10" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_front_bumper" unique_id=101802280]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -0.42, 1.85)
+
+[node name="part_10" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_front_bumper/Mount_part_10" unique_id=677097911]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("4_tdyfm")
+
+[node name="socket_rear_bumper" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=1882641735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 1.92)
+
+[node name="Mount_part_23" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_rear_bumper" unique_id=767535369]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -0.52, -1.92)
+
+[node name="part_23" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_rear_bumper/Mount_part_23" unique_id=520018876]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("5_mkmbc")
+
+[node name="socket_hood" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=121375696]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -1.25)
+
+[node name="Mount_part_9" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_hood" unique_id=17805087]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -0.78, 1.25)
+
+[node name="part_9" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_hood/Mount_part_9" unique_id=1714317977]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("6_dgn17")
+
+[node name="socket_spoiler" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=976340288]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 2.02)
+
+[node name="Mount_part_22" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_spoiler" unique_id=1990392682]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -0.9, -2.02)
+
+[node name="part_22" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_spoiler/Mount_part_22" unique_id=2121426043]
+material_override = SubResource("StandardMaterial3D_mek4p")
+mesh = ExtResource("7_g56ow")
+
+[node name="socket_roof" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=192855399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.28, 0.25)
+
+[node name="socket_roof_shell" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=768531034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.05, 0.25)
+
+[node name="Mount_part_15" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1377946125]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_15" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_15" unique_id=242813058]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("8_k64fr")
+
+[node name="Mount_part_16" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1341303276]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_16" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_16" unique_id=1883367280]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("9_4duxg")
+
+[node name="Mount_part_17" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1110117208]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_17" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_17" unique_id=386642164]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("10_54spn")
+
+[node name="Mount_part_18" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=933581205]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_18" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_18" unique_id=978261622]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("11_51glj")
+
+[node name="Mount_part_19" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1807353814]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_19" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_19" unique_id=1689875862]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("12_8lwc7")
+
+[node name="Mount_part_20" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1631237853]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_20" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_20" unique_id=1277520624]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("13_d7yen")
+
+[node name="Mount_part_21" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell" unique_id=1975323474]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, -1.05, -0.25)
+
+[node name="part_21" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_roof_shell/Mount_part_21" unique_id=20819961]
+material_override = SubResource("StandardMaterial3D_pmw3i")
+mesh = ExtResource("14_0ommh")
+
+[node name="socket_door_left" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=121942754]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.78, 0.56, 0.12)
+
+[node name="Mount_part_13" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_door_left" unique_id=330617168]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0.78, -0.56, -0.12)
+
+[node name="part_13" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_door_left/Mount_part_13" unique_id=1243837288]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("15_l1s5p")
+
+[node name="socket_door_right" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=551772416]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.56, 0.12)
+
+[node name="Mount_part_14" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_door_right" unique_id=979881003]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, -0.78, -0.56, -0.12)
+
+[node name="part_14" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_door_right/Mount_part_14" unique_id=209532873]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("16_t6ns1")
+
+[node name="socket_fender_fl" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=491065661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.48, -1.16)
+
+[node name="Mount_part_11" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_fl" unique_id=119487297]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0.82, -0.48, 1.16)
+
+[node name="part_11" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_fl/Mount_part_11" unique_id=1084233700]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("17_t8651")
+
+[node name="socket_fender_fr" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=1159718884]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.48, -1.16)
+
+[node name="Mount_part_12" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_fr" unique_id=1148719830]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, -0.82, -0.48, 1.16)
+
+[node name="part_12" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_fr/Mount_part_12" unique_id=1390358834]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("18_so78c")
+
+[node name="socket_fender_rl" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=320009035]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.82, 0.52, 1.25)
+
+[node name="Mount_part_24" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_rl" unique_id=349885603]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0.82, -0.52, -1.25)
+
+[node name="part_24" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_rl/Mount_part_24" unique_id=1478759172]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("19_qx8bc")
+
+[node name="socket_fender_rr" type="Marker3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints" unique_id=1562713208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82, 0.52, 1.25)
+
+[node name="Mount_part_25" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_rr" unique_id=2005958630]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, -0.82, -0.52, -1.25)
+
+[node name="part_25" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ItemHardpoints/socket_fender_rr/Mount_part_25" unique_id=2090417911]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("20_x3sya")
+
+[node name="ChassisCoreFrame" type="Node3D" parent="VisualRoot/ChassisPivot/ChassisCore" unique_id=1510774077]
+
+[node name="FloorPanCore" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=919656963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0.04)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_gwhx6")
+
+[node name="FrontUnderTray" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=220483784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.21, -1.78)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_rccvg")
+
+[node name="RearDiffuserTray" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2091116369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 1.8)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_bp1qd")
+
+[node name="CenterTunnel" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=268503222]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.36, 0.1)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_x2qmh")
+
+[node name="Firewall" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=632430586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.54)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_v6ucr")
+
+[node name="RearBulkhead" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1412933101]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0.78)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_mu4y6")
+
+[node name="Tube" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1210239746]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.22, -1.9)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_fewr6")
+
+[node name="Tube2" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=955786737]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.24, 1.94)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_86frn")
+
+[node name="Tube3" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=972288529]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.78, 0.22, 0.060000002)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_mr73i")
+
+[node name="Tube4" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1928072132]
+transform = Transform3D(0.96152395, -0.27472112, 0, 0, 0, -1, 0.27472112, 0.96152395, 0, -0.74, 0.22, -1.76)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_2wj5j")
+
+[node name="Tube5" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1266684671]
+transform = Transform3D(-0.96476394, -0.26311713, 0, 0, 0, -1, 0.26311713, -0.96476394, 0, -0.75, 0.24, 1.83)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_x10pg")
+
+[node name="Tube6" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=755887974]
+transform = Transform3D(1, 0, 0, 0, 0.97014254, -0.24253574, 0, 0.24253574, 0.97014254, -0.8, 0.38, -1.5799999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_k3x8q")
+
+[node name="Tube7" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=828687114]
+transform = Transform3D(0.98386985, 0.14547871, 0.104096115, 0, 0.5819144, -0.81325, -0.1788856, 0.80013216, 0.5725281, -0.78, 0.62, -1.4300001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_0lo46")
+
+[node name="Tube8" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1581852396]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.76, 0.7, -1.1800001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_5tuy5")
+
+[node name="Tube9" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1063728698]
+transform = Transform3D(0.9838699, -0.1454787, 0.10409608, 0, -0.58191437, -0.8132501, 0.17888556, 0.8001323, -0.572528, -0.78, 0.62, -0.92999995)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_x1law")
+
+[node name="Tube10" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=279294080]
+transform = Transform3D(1, 0, 0, 0, -0.97014254, -0.24253556, 0, 0.24253556, -0.97014254, -0.8, 0.38, -0.78)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_2fisw")
+
+[node name="Tube11" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=173108563]
+transform = Transform3D(-0.28734764, 0.92057467, -0.26452526, 0, -0.27617243, -0.96110815, -0.9578264, -0.27617213, 0.079357505, -0.65999997, 0.66999996, -1.35)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_ev71r")
+
+[node name="Tube12" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1916899465]
+transform = Transform3D(0.28734764, 0.92057467, -0.26452526, 0, -0.27617243, -0.96110815, -0.9578264, 0.27617213, -0.079357505, -0.65999997, 0.66999996, -1.01)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_34tfj")
+
+[node name="Tube13" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=619735463]
+transform = Transform3D(0.0830454, 0.9830783, 0.16328038, 0, 0.16384634, -0.9864859, -0.9965458, 0.08192311, 0.013606685, -0.68, 0.24, -1.61)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_nv88b")
+
+[node name="Tube14" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=401278348]
+transform = Transform3D(-0.0830454, 0.9830783, 0.16328038, 0, 0.16384634, -0.9864859, -0.9965458, -0.08192311, -0.013606685, -0.68, 0.24, -0.75)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_bpo64")
+
+[node name="Tube15" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=149793742]
+transform = Transform3D(1, 0, 0, 0, 0.97014254, -0.24253556, 0, 0.24253556, 0.97014254, -0.8, 0.38, 0.91999996)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_2i08l")
+
+[node name="Tube16" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=494024610]
+transform = Transform3D(0.9838699, 0.1454787, 0.10409608, 0, 0.58191437, -0.8132501, -0.17888556, 0.8001323, 0.572528, -0.78, 0.62, 1.0699999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_1gt40")
+
+[node name="Tube17" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=220084713]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.76, 0.7, 1.3199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_q683s")
+
+[node name="Tube18" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2131879382]
+transform = Transform3D(0.98386985, -0.14547871, 0.104096115, 0, -0.5819144, -0.81325, 0.1788856, 0.80013216, -0.5725281, -0.78, 0.62, 1.5699999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_t6lhm")
+
+[node name="Tube19" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=52147139]
+transform = Transform3D(1, 0, 0, 0, -0.97014254, -0.24253574, 0, 0.24253574, -0.97014254, -0.8, 0.38, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_scpcb")
+
+[node name="Tube20" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1844857799]
+transform = Transform3D(-0.28734764, 0.92057467, -0.26452526, 0, -0.27617243, -0.96110815, -0.9578264, -0.27617213, 0.079357505, -0.65999997, 0.66999996, 1.15)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_q6iry")
+
+[node name="Tube21" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=582596520]
+transform = Transform3D(0.28734764, 0.92057467, -0.26452526, 0, -0.27617243, -0.96110815, -0.9578264, 0.27617213, -0.079357505, -0.65999997, 0.66999996, 1.49)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_c4jlg")
+
+[node name="Tube22" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1130324417]
+transform = Transform3D(0.0830454, 0.9830783, 0.16328038, 0, 0.16384634, -0.9864859, -0.9965458, 0.08192311, 0.013606685, -0.68, 0.24, 0.89)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_g3eic")
+
+[node name="Tube23" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=716044787]
+transform = Transform3D(-0.0830454, 0.9830783, 0.16328038, 0, 0.16384634, -0.9864859, -0.9965458, -0.08192311, -0.013606685, -0.68, 0.24, 1.75)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_8g2rc")
+
+[node name="Tube24" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=423493976]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.78, 0.22, 0.060000002)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_oira6")
+
+[node name="Tube25" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=898625309]
+transform = Transform3D(0.96152395, 0.27472112, 0, 0, 0, -1, -0.27472112, 0.96152395, 0, 0.74, 0.22, -1.76)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_cryuv")
+
+[node name="Tube26" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=342371021]
+transform = Transform3D(-0.96476394, 0.26311713, 0, 0, 0, -1, -0.26311713, -0.96476394, 0, 0.75, 0.24, 1.83)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_c6buo")
+
+[node name="Tube27" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=684495976]
+transform = Transform3D(1, 0, 0, 0, 0.97014254, -0.24253574, 0, 0.24253574, 0.97014254, 0.8, 0.38, -1.5799999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_21toj")
+
+[node name="Tube28" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=618753896]
+transform = Transform3D(0.98386985, -0.14547871, -0.104096115, 0, 0.5819144, -0.81325, 0.1788856, 0.80013216, 0.5725281, 0.78, 0.62, -1.4300001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_fry0e")
+
+[node name="Tube29" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=24222022]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.76, 0.7, -1.1800001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_jl35o")
+
+[node name="Tube30" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=674961048]
+transform = Transform3D(0.9838699, 0.1454787, -0.10409608, 0, -0.58191437, -0.8132501, -0.17888556, 0.8001323, -0.572528, 0.78, 0.62, -0.92999995)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_4vj8b")
+
+[node name="Tube31" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=951908029]
+transform = Transform3D(1, 0, 0, 0, -0.97014254, -0.24253556, 0, 0.24253556, -0.97014254, 0.8, 0.38, -0.78)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ye51n")
+
+[node name="Tube32" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=956340994]
+transform = Transform3D(-0.28734764, -0.92057467, 0.26452526, 0, -0.27617243, -0.96110815, 0.9578264, -0.27617213, 0.079357505, 0.65999997, 0.66999996, -1.35)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_wkrsu")
+
+[node name="Tube33" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1169775191]
+transform = Transform3D(0.28734764, -0.92057467, 0.26452526, 0, -0.27617243, -0.96110815, 0.9578264, 0.27617213, -0.079357505, 0.65999997, 0.66999996, -1.01)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_xaweo")
+
+[node name="Tube34" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1505605408]
+transform = Transform3D(0.0830454, -0.9830783, -0.16328038, 0, 0.16384634, -0.9864859, 0.9965458, 0.08192311, 0.013606685, 0.68, 0.24, -1.61)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_5t4ug")
+
+[node name="Tube35" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1104275593]
+transform = Transform3D(-0.0830454, -0.9830783, -0.16328038, 0, 0.16384634, -0.9864859, 0.9965458, -0.08192311, -0.013606685, 0.68, 0.24, -0.75)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_isupf")
+
+[node name="Tube36" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2037667006]
+transform = Transform3D(1, 0, 0, 0, 0.97014254, -0.24253556, 0, 0.24253556, 0.97014254, 0.8, 0.38, 0.91999996)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_6hnj6")
+
+[node name="Tube37" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=367495455]
+transform = Transform3D(0.9838699, -0.1454787, -0.10409608, 0, 0.58191437, -0.8132501, 0.17888556, 0.8001323, 0.572528, 0.78, 0.62, 1.0699999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_jq1u6")
+
+[node name="Tube38" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1161338091]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.76, 0.7, 1.3199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_o3spu")
+
+[node name="Tube39" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=570676387]
+transform = Transform3D(0.98386985, 0.14547871, -0.104096115, 0, -0.5819144, -0.81325, -0.1788856, 0.80013216, -0.5725281, 0.78, 0.62, 1.5699999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_2gvrv")
+
+[node name="Tube40" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1268246058]
+transform = Transform3D(1, 0, 0, 0, -0.97014254, -0.24253574, 0, 0.24253574, -0.97014254, 0.8, 0.38, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_u1oij")
+
+[node name="Tube41" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1686941501]
+transform = Transform3D(-0.28734764, -0.92057467, 0.26452526, 0, -0.27617243, -0.96110815, 0.9578264, -0.27617213, 0.079357505, 0.65999997, 0.66999996, 1.15)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_83ii4")
+
+[node name="Tube42" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2096681143]
+transform = Transform3D(0.28734764, -0.92057467, 0.26452526, 0, -0.27617243, -0.96110815, 0.9578264, 0.27617213, -0.079357505, 0.65999997, 0.66999996, 1.49)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_mhhrf")
+
+[node name="Tube43" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1032926312]
+transform = Transform3D(0.0830454, -0.9830783, -0.16328038, 0, 0.16384634, -0.9864859, 0.9965458, 0.08192311, 0.013606685, 0.68, 0.24, 0.89)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_kk7m1")
+
+[node name="Tube44" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=766775794]
+transform = Transform3D(-0.0830454, -0.9830783, -0.16328038, 0, 0.16384634, -0.9864859, 0.9965458, -0.08192311, -0.013606685, 0.68, 0.24, 1.75)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_n0ydx")
+
+[node name="Tube45" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=960596079]
+transform = Transform3D(0.99617475, -0.087370425, 0.0015269521, 0, -0.01747409, -0.99984735, 0.08738378, 0.9960226, -0.01740725, -0.61, 0.26999998, -1.0899999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_fxtlb")
+
+[node name="Tube46" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=495865324]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.66, 0.26, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_uc3ee")
+
+[node name="Tube47" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1907706831]
+transform = Transform3D(0.99705446, 0.07656997, 0.004404487, 0, 0.057427447, -0.9983497, -0.076696545, 0.995409, 0.057258297, -0.62, 0.29, 1.2)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vsjg4")
+
+[node name="Tube48" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=961492344]
+transform = Transform3D(1, 0, 0, 0, 0.12933917, -0.99160045, 0, 0.99160045, 0.12933917, -0.54, 0.63, -1.39)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_l5yng")
+
+[node name="Tube49" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1468555212]
+transform = Transform3D(0.988012, -0.1532128, -0.01892201, 0, 0.12257026, -0.99245983, 0.15437683, 0.98056227, 0.121100895, -0.59000003, 0.70000005, -0.84)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_h3334")
+
+[node name="Tube50" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=606813359]
+transform = Transform3D(0.9999653, -0.008333036, 0, 0, 0, -1, 0.008333036, 0.9999653, 0, -0.645, 0.74, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_dqeq1")
+
+[node name="Tube51" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1266241046]
+transform = Transform3D(0.98248655, 0.18622674, -0.0063091414, 0, -0.033859387, -0.9994266, -0.18633358, 0.98192316, -0.033266395, -0.595, 0.73, 0.97)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_tpgdq")
+
+[node name="Tube52" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2129145827]
+transform = Transform3D(0.9962406, -0.086629525, 0, 0, 0, -1, 0.08662953, 0.99624056, 0, -0.56, 0.72, 1.49)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vt2w1")
+
+[node name="Tube53" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1117972824]
+transform = Transform3D(0.9980526, 0.061898384, -0.0077222227, -0.062378224, 0.99037516, -0.12355568, 0, 0.12379677, 0.9923076, -0.55, 0.44, -1.64)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ueejq")
+
+[node name="Tube54" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=253546011]
+transform = Transform3D(0.9962406, -0.07047973, 0.050371464, 0, -0.58145833, -0.8135762, 0.08662953, 0.81051767, -0.5792724, -0.56, 0.435, -1.39)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_3joss")
+
+[node name="Tube55" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=104368753]
+transform = Transform3D(-0.999201, -0.031830322, 0.024171716, 0, -0.6047767, -0.7963952, 0.039968003, -0.7957588, 0.60429347, -0.55, 0.47000003, -1.41)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_2ert5")
+
+[node name="Tube56" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=193448078]
+transform = Transform3D(0.9828722, -0.15702718, 0.09646104, 0, -0.52342397, -0.8520724, 0.18428855, 0.8374783, -0.51445884, -0.6, 0.46, -0.84)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_5cdnm")
+
+[node name="Tube57" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=579312527]
+transform = Transform3D(0.99913305, 0.041630626, 0, -0.041630626, 0.99913305, 0, 0, 0, 1, -0.65, 0.5, -0.52)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_eg15o")
+
+[node name="Tube58" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=298219942]
+transform = Transform3D(0.962964, 0.21161173, 0.1670951, 0, 0.6197201, -0.78482294, -0.26962993, 0.7557562, 0.5967682, -0.57, 0.945, -0.26999998)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_sxpfw")
+
+[node name="Tube59" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=911374813]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, -0.5, 1.15, 0.33)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_65qbo")
+
+[node name="Tube60" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=143547922]
+transform = Transform3D(0.99978304, 0.020828918, 0, -0.020828918, 0.99978304, 0, 0, 0, 1, -0.655, 0.5, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_t7srr")
+
+[node name="Tube61" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=880180706]
+transform = Transform3D(0, 0.3435815, 0.93912286, 0, 0.93912286, -0.3435815, -1, 0, 0, -0.575, 0.945, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_lvkl5")
+
+[node name="Tube62" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=917964071]
+transform = Transform3D(0.9970545, -0.0709076, 0.02923121, 0, -0.38112837, -0.92452216, 0.07669649, 0.92179894, -0.38000578, -0.53999996, 0.935, 1.2)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_lpopr")
+
+[node name="Tube63" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1402453473]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, -0.58, 0.52, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_0c624")
+
+[node name="Tube64" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=853540421]
+transform = Transform3D(0.97926044, 0.16001424, 0.12427584, 0, 0.61338794, -0.78978175, -0.20260563, 0.7734021, 0.60066646, -0.6, 0.49, 0.97)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_bqpnm")
+
+[node name="Tube65" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1569178725]
+transform = Transform3D(0.99624056, -0.065477, 0.056722466, 0, -0.6547706, -0.75582767, 0.086629525, 0.75298625, -0.65230906, -0.56, 0.52, 1.49)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_k8j7g")
+
+[node name="Tube66" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1741244429]
+transform = Transform3D(0.9998611, -0.01547279, 0.006188257, 0, -0.37134624, -0.9284945, 0.016664386, 0.9283656, -0.37129468, -0.65, 0.5, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_bck3i")
+
+[node name="Tube67" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=175987112]
+transform = Transform3D(0.99996525, 0.007737113, 0.0030947377, 0, 0.37137958, -0.9284812, -0.008333085, 0.928449, 0.37136668, -0.655, 0.5, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_qgrh4")
+
+[node name="Tube68" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1127629069]
+transform = Transform3D(0.4705884, -0.878938, -0.07755334, 0, 0.08789379, -0.9961299, 0.8823529, 0.4687671, 0.041361798, -0.57, 0.27499998, -1.26)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_3rcbn")
+
+[node name="Tube69" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1961491315]
+transform = Transform3D(-0.47058812, -0.87893814, -0.07755336, 0, 0.08789381, -0.9961299, 0.882353, -0.46876684, -0.041361783, -0.57, 0.27499998, -1.0999999)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_mk1yk")
+
+[node name="Tube70" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1621816523]
+transform = Transform3D(0, -0.9899496, 0.1414213, 0, -0.14142132, -0.98994946, 1, 0, 0, -0.58000004, 0.42000002, -1.18)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_hvlf0")
+
+[node name="Tube71" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1409620287]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -0.45000002, 0.34, -1.18)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_qn1tp")
+
+[node name="Tube72" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1538610728]
+transform = Transform3D(0.11043142, 0.53978413, 0.8345287, 0, 0.8396643, -0.5431059, -0.9938837, 0.059975956, 0.092725314, -0.63, 0.52, -1.17)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("CylinderMesh_mfkui")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=887493552]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.72, 0.34, -1.18)
+material_override = SubResource("StandardMaterial3D_266q2")
+mesh = SubResource("CylinderMesh_56wlf")
+
+[node name="Tube73" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1725189664]
+transform = Transform3D(0.4705884, -0.878938, -0.07755334, 0, 0.08789379, -0.9961299, 0.8823529, 0.4687671, 0.041361798, -0.57, 0.27499998, 1.24)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_u1f07")
+
+[node name="Tube74" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=344850145]
+transform = Transform3D(-0.47058812, -0.87893814, -0.07755336, 0, 0.08789381, -0.9961299, 0.882353, -0.46876684, -0.041361783, -0.57, 0.27499998, 1.4000001)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_vs1uj")
+
+[node name="Tube75" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1861333306]
+transform = Transform3D(0, -0.9899496, 0.1414213, 0, -0.14142132, -0.98994946, 1, 0, 0, -0.58000004, 0.42000002, 1.32)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_1ailp")
+
+[node name="Tube76" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1682739680]
+transform = Transform3D(0, -1, 0, 0, 0, -1, 1, 0, 0, -0.45000002, 0.34, 1.32)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_rjoqc")
+
+[node name="Tube77" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1425253535]
+transform = Transform3D(-0.31622806, 0.46229896, 0.82842, 0, 0.8732314, -0.48730594, -0.9486832, -0.1540998, -0.27614027, -0.63, 0.55, 1.29)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("CylinderMesh_tview")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=399709902]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -0.72, 0.34, 1.32)
+material_override = SubResource("StandardMaterial3D_266q2")
+mesh = SubResource("CylinderMesh_x4inp")
+
+[node name="Tube78" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1287562254]
+transform = Transform3D(0.8944272, -0.42857146, 0.1277753, 0, -0.28571427, -0.9583149, 0.4472136, 0.8571429, -0.2555506, -0.47, 0.32, -0.65)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_b8tau")
+
+[node name="Tube79" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=268201328]
+transform = Transform3D(0.9956612, -0.09303635, 0.0017314518, 0, -0.018607263, -0.9998269, 0.09305247, 0.9954888, -0.018526532, -0.67, 0.21000001, 0.18500002)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_c84cy")
+
+[node name="Tube80" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1595359373]
+transform = Transform3D(0.99617475, 0.087370425, -0.0015269521, 0, -0.01747409, -0.99984735, -0.08738378, 0.9960226, -0.01740725, 0.61, 0.26999998, -1.0899999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_qo7xa")
+
+[node name="Tube81" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1654670586]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.66, 0.26, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ukj4e")
+
+[node name="Tube82" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=259719036]
+transform = Transform3D(0.99705446, -0.07656997, -0.004404487, 0, 0.057427447, -0.9983497, 0.076696545, 0.995409, 0.057258297, 0.62, 0.29, 1.2)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_3gxwk")
+
+[node name="Tube83" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2141530255]
+transform = Transform3D(1, 0, 0, 0, 0.12933917, -0.99160045, 0, 0.99160045, 0.12933917, 0.54, 0.63, -1.39)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_x0ivd")
+
+[node name="Tube84" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=918143545]
+transform = Transform3D(0.988012, 0.1532128, 0.01892201, 0, 0.12257026, -0.99245983, -0.15437683, 0.98056227, 0.121100895, 0.59000003, 0.70000005, -0.84)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vp3fr")
+
+[node name="Tube85" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2001398795]
+transform = Transform3D(0.9999653, 0.008333036, 0, 0, 0, -1, -0.008333036, 0.9999653, 0, 0.645, 0.74, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_sm845")
+
+[node name="Tube86" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2080762930]
+transform = Transform3D(0.98248655, -0.18622674, 0.0063091414, 0, -0.033859387, -0.9994266, 0.18633358, 0.98192316, -0.033266395, 0.595, 0.73, 0.97)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_7jj35")
+
+[node name="Tube87" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=352414516]
+transform = Transform3D(0.9962406, 0.086629525, 0, 0, 0, -1, -0.08662953, 0.99624056, 0, 0.56, 0.72, 1.49)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_x7glg")
+
+[node name="Tube88" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1895859775]
+transform = Transform3D(0.9980526, -0.061898384, 0.0077222227, 0.062378224, 0.99037516, -0.12355568, 0, 0.12379677, 0.9923076, 0.55, 0.44, -1.64)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_1yqao")
+
+[node name="Tube89" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1084318983]
+transform = Transform3D(0.9962406, 0.07047973, -0.050371464, 0, -0.58145833, -0.8135762, -0.08662953, 0.81051767, -0.5792724, 0.56, 0.435, -1.39)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_hm8by")
+
+[node name="Tube90" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1025721007]
+transform = Transform3D(-0.999201, 0.031830322, -0.024171716, 0, -0.6047767, -0.7963952, -0.039968003, -0.7957588, 0.60429347, 0.55, 0.47000003, -1.41)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_51mvj")
+
+[node name="Tube91" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1268175764]
+transform = Transform3D(0.9828722, 0.15702718, -0.09646104, 0, -0.52342397, -0.8520724, -0.18428855, 0.8374783, -0.51445884, 0.6, 0.46, -0.84)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_iicss")
+
+[node name="Tube92" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=622343264]
+transform = Transform3D(0.99913305, -0.041630626, 0, 0.041630626, 0.99913305, 0, 0, 0, 1, 0.65, 0.5, -0.52)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_4im4r")
+
+[node name="Tube93" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2094338463]
+transform = Transform3D(0.962964, -0.21161173, -0.1670951, 0, 0.6197201, -0.78482294, 0.26962993, 0.7557562, 0.5967682, 0.57, 0.945, -0.26999998)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_3rmgo")
+
+[node name="Tube94" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=689898516]
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 0.5, 1.15, 0.33)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_o3ipn")
+
+[node name="Tube95" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=261714962]
+transform = Transform3D(0.99978304, -0.020828918, 0, 0.020828918, 0.99978304, 0, 0, 0, 1, 0.655, 0.5, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_x8sa7")
+
+[node name="Tube96" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=630681312]
+transform = Transform3D(0, -0.3435815, -0.93912286, 0, 0.93912286, -0.3435815, 1, 0, 0, 0.575, 0.945, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_8fl0b")
+
+[node name="Tube97" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=892324917]
+transform = Transform3D(0.9970545, 0.0709076, -0.02923121, 0, -0.38112837, -0.92452216, -0.07669649, 0.92179894, -0.38000578, 0.53999996, 0.935, 1.2)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_8vg5c")
+
+[node name="Tube98" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1773486491]
+transform = Transform3D(-1, 0, 0, 0, -1, 0, 0, 0, 1, 0.58, 0.52, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ndwko")
+
+[node name="Tube99" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=135138834]
+transform = Transform3D(0.97926044, -0.16001424, -0.12427584, 0, 0.61338794, -0.78978175, 0.20260563, 0.7734021, 0.60066646, 0.6, 0.49, 0.97)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vhxid")
+
+[node name="Tube100" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2074195893]
+transform = Transform3D(0.99624056, 0.065477, -0.056722466, 0, -0.6547706, -0.75582767, -0.086629525, 0.75298625, -0.65230906, 0.56, 0.52, 1.49)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_l6176")
+
+[node name="Tube101" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=875496180]
+transform = Transform3D(0.9998611, 0.01547279, -0.006188257, 0, -0.37134624, -0.9284945, -0.016664386, 0.9283656, -0.37129468, 0.65, 0.5, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_43kjr")
+
+[node name="Tube102" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1008772672]
+transform = Transform3D(0.99996525, -0.007737113, -0.0030947377, 0, 0.37137958, -0.9284812, 0.008333085, 0.928449, 0.37136668, 0.655, 0.5, 0.08000001)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_323v7")
+
+[node name="Tube103" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1589311559]
+transform = Transform3D(0.4705884, 0.878938, 0.07755334, 0, 0.08789379, -0.9961299, -0.8823529, 0.4687671, 0.041361798, 0.57, 0.27499998, -1.26)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_lajlv")
+
+[node name="Tube104" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1923165057]
+transform = Transform3D(-0.47058812, 0.87893814, 0.07755336, 0, 0.08789381, -0.9961299, -0.882353, -0.46876684, -0.041361783, 0.57, 0.27499998, -1.0999999)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_rjsii")
+
+[node name="Tube105" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2142951699]
+transform = Transform3D(0, 0.9899496, -0.1414213, 0, -0.14142132, -0.98994946, -1, 0, 0, 0.58000004, 0.42000002, -1.18)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_ma8d1")
+
+[node name="Tube106" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2109963889]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.45000002, 0.34, -1.18)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_byc3n")
+
+[node name="Tube107" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1829080906]
+transform = Transform3D(0.11043142, -0.53978413, -0.8345287, 0, 0.8396643, -0.5431059, 0.9938837, 0.059975956, 0.092725314, 0.63, 0.52, -1.17)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("CylinderMesh_d22sd")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1516834284]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.72, 0.34, -1.18)
+material_override = SubResource("StandardMaterial3D_266q2")
+mesh = SubResource("CylinderMesh_w1xr0")
+
+[node name="Tube108" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=339395786]
+transform = Transform3D(0.4705884, 0.878938, 0.07755334, 0, 0.08789379, -0.9961299, -0.8823529, 0.4687671, 0.041361798, 0.57, 0.27499998, 1.24)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_m8b0a")
+
+[node name="Tube109" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=709399170]
+transform = Transform3D(-0.47058812, 0.87893814, 0.07755336, 0, 0.08789381, -0.9961299, -0.882353, -0.46876684, -0.041361783, 0.57, 0.27499998, 1.4000001)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_3qalg")
+
+[node name="Tube110" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=406799980]
+transform = Transform3D(0, 0.9899496, -0.1414213, 0, -0.14142132, -0.98994946, -1, 0, 0, 0.58000004, 0.42000002, 1.32)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_chuav")
+
+[node name="Tube111" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=29155323]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0.45000002, 0.34, 1.32)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_erf82")
+
+[node name="Tube112" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=198219062]
+transform = Transform3D(-0.31622806, -0.46229896, -0.82842, 0, 0.8732314, -0.48730594, 0.9486832, -0.1540998, -0.27614027, 0.63, 0.55, 1.29)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("CylinderMesh_tselw")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2098424956]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0.72, 0.34, 1.32)
+material_override = SubResource("StandardMaterial3D_266q2")
+mesh = SubResource("CylinderMesh_cnyvg")
+
+[node name="Tube113" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1647494896]
+transform = Transform3D(0.8944272, 0.42857146, -0.1277753, 0, -0.28571427, -0.9583149, -0.4472136, 0.8571429, -0.2555506, 0.47, 0.32, -0.65)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_vn0we")
+
+[node name="Tube114" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=433269735]
+transform = Transform3D(0.9956612, 0.09303635, -0.0017314518, 0, -0.018607263, -0.9998269, -0.09305247, 0.9954888, -0.018526532, 0.67, 0.21000001, 0.18500002)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_vws1t")
+
+[node name="Tube115" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=26216656]
+transform = Transform3D(-0.10653323, 0.9936828, 0.035286732, 0, 0.03548869, -0.9993701, -0.9943091, -0.10646612, -0.0037807252, -0.28, 0.29000002, -1.69)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_fig4s")
+
+[node name="Tube116" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1812353931]
+transform = Transform3D(-0.10653323, -0.9936828, -0.035286732, 0, 0.03548869, -0.9993701, 0.9943091, -0.10646612, -0.0037807252, 0.28, 0.29000002, -1.69)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_014k8")
+
+[node name="Tube117" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1680343452]
+transform = Transform3D(-0.110431425, 0.9938838, 0, 0, 0, -1, -0.9938838, -0.110431425, 0, -0.27, 0.6, -1.65)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_i4qnp")
+
+[node name="Tube118" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=771422112]
+transform = Transform3D(-0.110431425, -0.9938838, 0, 0, 0, -1, 0.9938838, -0.110431425, 0, 0.27, 0.6, -1.65)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_j3vfa")
+
+[node name="Tube119" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=89502168]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.66, -1.16)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("CylinderMesh_8flo5")
+
+[node name="Tube120" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=310242680]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.74, -0.52)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_5jeda")
+
+[node name="Tube121" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1203906442]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 1.15, -0.02)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vqerj")
+
+[node name="Tube122" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1229778700]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 1.15, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_cchvw")
+
+[node name="Tube123" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2014643321]
+transform = Transform3D(0.5734623, 0.8192319, 0, 0, 0, -1, -0.8192319, 0.5734623, 0, 0, 1.15, 0.33)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_npiqq")
+
+[node name="Tube124" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=221031902]
+transform = Transform3D(0.5734623, -0.8192319, 0, 0, 0, -1, 0.8192319, 0.5734623, 0, 0, 1.15, 0.33)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_eflky")
+
+[node name="Tube125" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1486807922]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.74, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ohghk")
+
+[node name="Tube126" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=980983861]
+transform = Transform3D(0, 0.79338616, -0.60871863, 0, -0.60871863, -0.79338616, -1, 0, 0, 0.08000001, 0.705, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_t8nit")
+
+[node name="Tube127" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=390432593]
+transform = Transform3D(0, -0.79338616, 0.60871863, 0, -0.60871863, -0.79338616, 1, 0, 0, -0.08000001, 0.705, 0.68)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_1q5s8")
+
+[node name="Tube128" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1533594540]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.72, 1.26)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_0ixgx")
+
+[node name="Tube129" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2050406245]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.72, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_0um08")
+
+[node name="Tube130" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=645417381]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.32, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_7no0p")
+
+[node name="EngineBlock" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1316756843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.06)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_6pg10")
+
+[node name="CylinderHeadL" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=522130348]
+transform = Transform3D(0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, 0, 0, 0, 1, -0.23, 0.58, -1.06)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("BoxMesh_0w381")
+
+[node name="CylinderHeadR" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=409506433]
+transform = Transform3D(0.88294756, 0.46947157, 0, -0.46947157, 0.88294756, 0, 0, 0, 1, 0.23, 0.58, -1.06)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("BoxMesh_0bni5")
+
+[node name="SuperchargerBlower" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=671708857]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.67, -1.06)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("BoxMesh_urlvs")
+
+[node name="IntercoolerCore" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1934332960]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, -1.6)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("BoxMesh_npytu")
+
+[node name="RadiatorHeaderBar" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=677726665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, -1.62)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_qto4p")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=854940028]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.24, 0.46, -1.5)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_75mc0")
+
+[node name="Tube131" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=343641266]
+transform = Transform3D(0.98386997, 0.14240372, 0.108264305, 0, 0.605216, -0.7960613, -0.17888539, 0.7832207, 0.59545386, -0.42000002, 0.53499997, -1.47)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_rsyc8")
+
+[node name="Tube132" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2064965456]
+transform = Transform3D(0.47885215, 0.8669215, 0.1383758, 0, 0.15762217, -0.9874995, -0.8778956, 0.47286627, 0.07547771, -0.29000002, 0.64, -1.3)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_skyvv")
+
+[node name="HeadlightBucket_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1494678926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.5, -1.72)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_oxj7n")
+
+[node name="Tube133" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1681217045]
+transform = Transform3D(-0.93979347, -0.29329416, 0.17540468, 0, -0.51326495, -0.8582303, 0.34174296, -0.8065592, 0.48236305, -0.58000004, 0.53000003, -1.73)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_7b223")
+
+[node name="Tube134" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2002775404]
+transform = Transform3D(-0.9486833, -0.22941571, -0.21764277, 0, 0.68824714, -0.72547644, 0.31622764, -0.6882474, -0.6529286, -0.59000003, 0.37, -1.75)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_g0iyk")
+
+[node name="InnerFenderWall_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=502435237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.52, 0.46, -1.06)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_678iu")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1282635288]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.24, 0.46, -1.5)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("CylinderMesh_f3cq5")
+
+[node name="Tube135" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1068045628]
+transform = Transform3D(0.98386997, -0.14240372, -0.108264305, 0, 0.605216, -0.7960613, 0.17888539, 0.7832207, 0.59545386, 0.42000002, 0.53499997, -1.47)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_5t3cl")
+
+[node name="Tube136" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=245522458]
+transform = Transform3D(0.47885215, -0.8669215, -0.1383758, 0, 0.15762217, -0.9874995, 0.8778956, 0.47286627, 0.07547771, 0.29000002, 0.64, -1.3)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("CylinderMesh_dfdkb")
+
+[node name="HeadlightBucket_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=556581773]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.5, -1.72)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_36f2m")
+
+[node name="Tube137" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2049060706]
+transform = Transform3D(-0.93979347, 0.29329416, -0.17540468, 0, -0.51326495, -0.8582303, -0.34174296, -0.8065592, 0.48236305, 0.58000004, 0.53000003, -1.73)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_jb2hj")
+
+[node name="Tube138" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1264443306]
+transform = Transform3D(-0.9486833, 0.22941571, 0.21764277, 0, 0.68824714, -0.72547644, -0.31622764, -0.6882474, -0.6529286, 0.59000003, 0.37, -1.75)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_cc3is")
+
+[node name="InnerFenderWall_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=588356813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.52, 0.46, -1.06)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_03y6l")
+
+[node name="Tube139" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=132553261]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.46, -1.84)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_onc2r")
+
+[node name="RearDiff" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=298727501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 1.32)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_f3yur")
+
+[node name="FuelCell" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1033061540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 1.24)
+material_override = SubResource("StandardMaterial3D_8td2a")
+mesh = SubResource("BoxMesh_u7123")
+
+[node name="MeshInstance3D7" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1786229929]
+transform = Transform3D(1, 0, 0, 0, 0.4694716, -0.88294756, 0, 0.88294756, 0.4694716, -0.2, 0.68, 1.42)
+material_override = SubResource("StandardMaterial3D_s5k50")
+mesh = SubResource("CylinderMesh_5u23v")
+
+[node name="RearQuarterBulkhead_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1811991420]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0.52, 1.42)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_eu8tm")
+
+[node name="Tube140" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=792160778]
+transform = Transform3D(0.9578262, -0.21764292, 0.1876178, 0, -0.65292877, -0.75741935, 0.28734797, 0.7254761, -0.6253923, -0.61, 0.63, 1.8199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_ejnyq")
+
+[node name="Tube141" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1318565303]
+transform = Transform3D(0.9578262, -0.19781417, -0.20841886, 0, 0.7253187, -0.6884133, 0.28734797, 0.6593803, 0.69472927, -0.61, 0.43, 1.8199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_61ksb")
+
+[node name="MeshInstance3D8" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2023552336]
+transform = Transform3D(1, 0, 0, 0, 0.4694716, -0.88294756, 0, 0.88294756, 0.4694716, 0.2, 0.68, 1.42)
+material_override = SubResource("StandardMaterial3D_s5k50")
+mesh = SubResource("CylinderMesh_rjfrv")
+
+[node name="RearQuarterBulkhead_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=925707239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.54, 0.52, 1.42)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_uh5l0")
+
+[node name="Tube142" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1918953162]
+transform = Transform3D(0.9578262, 0.21764292, -0.1876178, 0, -0.65292877, -0.75741935, -0.28734797, 0.7254761, -0.6253923, 0.61, 0.63, 1.8199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vbmk5")
+
+[node name="Tube143" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=2083064884]
+transform = Transform3D(0.9578262, 0.19781417, 0.20841886, 0, 0.7253187, -0.6884133, -0.28734797, 0.6593803, 0.69472927, 0.61, 0.43, 1.8199999)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_t8jod")
+
+[node name="Tube144" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1791917872]
+transform = Transform3D(0, 1, 0, 0, 0, -1, -1, 0, 0, 0, 0.54, 1.92)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_vmm3g")
+
+[node name="Tube145" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=262719167]
+transform = Transform3D(0, 0.94537294, -0.32599074, 0, -0.3259907, -0.945373, -1, 0, 0, 0, 0.52, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_oily6")
+
+[node name="Tube146" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1207769984]
+transform = Transform3D(0, -0.94537294, 0.32599074, 0, -0.3259907, -0.945373, 1, 0, 0, 0, 0.52, 1.72)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_sv85r")
+
+[node name="RearMuffler" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=203633438]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 1.76)
+material_override = SubResource("StandardMaterial3D_3kkdp")
+mesh = SubResource("BoxMesh_81xml")
+
+[node name="Dashboard" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=249794700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.64, -0.44)
+material_override = SubResource("StandardMaterial3D_kflso")
+mesh = SubResource("BoxMesh_nss67")
+
+[node name="SeatBase_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1340110071]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.33, 0.36, 0.14)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_6onjq")
+
+[node name="SeatBack_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=899057168]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, -0.33, 0.65, 0.38)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_1q6ja")
+
+[node name="SeatBolsterL_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=283821270]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.51, 0.52, 0.28)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_dcpqr")
+
+[node name="SeatBolsterR_-1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1507865451]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.52, 0.28)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_k8lqw")
+
+[node name="SeatBase_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1895968861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.36, 0.14)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_m0cdy")
+
+[node name="SeatBack_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=773979092]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0.33, 0.65, 0.38)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_1h5be")
+
+[node name="SeatBolsterL_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1651233800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.52, 0.28)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_g4buk")
+
+[node name="SeatBolsterR_1" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=119968710]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.51, 0.52, 0.28)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("BoxMesh_wtcq4")
+
+[node name="Tube147" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=1452123248]
+transform = Transform3D(1, 0, 0, 0, 0.33633646, -0.9417419, 0, 0.9417419, 0.33633646, -0.33, 0.67, -0.3)
+material_override = SubResource("StandardMaterial3D_061as")
+mesh = SubResource("CylinderMesh_4gxd3")
+
+[node name="SteeringWheel" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ChassisCore/ChassisCoreFrame" unique_id=532481623]
+transform = Transform3D(1, 0, 0, 0, 0.37460664, -0.92718387, 0, 0.92718387, 0.37460664, -0.33, 0.72, -0.16)
+material_override = SubResource("StandardMaterial3D_md4q3")
+mesh = SubResource("TorusMesh_x01wh")
+
+[node name="ModularBodyHolder" type="Node3D" parent="VisualRoot/ChassisPivot" unique_id=732896512]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0, 0, 0)
+
+[node name="part_0" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ModularBodyHolder" unique_id=531070864]
+material_override = SubResource("StandardMaterial3D_f3c2d")
+mesh = ExtResource("21_54frq")
+
+[node name="part_2" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ModularBodyHolder" unique_id=145830286]
+material_override = SubResource("StandardMaterial3D_qw5vn")
+mesh = ExtResource("22_c1xyv")
+
+[node name="part_4" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ModularBodyHolder" unique_id=506379276]
+material_override = SubResource("StandardMaterial3D_f3c2d")
+mesh = ExtResource("23_btfs6")
+
+[node name="part_5" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ModularBodyHolder" unique_id=490199139]
+material_override = SubResource("StandardMaterial3D_f3c2d")
+mesh = ExtResource("24_346f2")
+
+[node name="part_6" type="MeshInstance3D" parent="VisualRoot/ChassisPivot/ModularBodyHolder" unique_id=739888579]
+material_override = SubResource("StandardMaterial3D_f3c2d")
+mesh = ExtResource("25_gprlm")
+
+[node name="OrangeUnderglow" type="OmniLight3D" parent="VisualRoot/ChassisPivot" unique_id=1364186213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+light_color = Color(1, 0.41960785, 0.101960786, 1)
+light_energy = 1.6
+omni_range = 3.8
+
+[node name="ExhaustFlame_L" type="MeshInstance3D" parent="VisualRoot/ChassisPivot" unique_id=1527365508]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.46, 0.34, 2.38)
+visible = false
+material_override = SubResource("StandardMaterial3D_vlpfd")
+mesh = SubResource("CylinderMesh_fsevo")
+
+[node name="ExhaustFlame_R" type="MeshInstance3D" parent="VisualRoot/ChassisPivot" unique_id=1674231115]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.46, 0.34, 2.38)
+visible = false
+material_override = SubResource("StandardMaterial3D_vlpfd")
+mesh = SubResource("CylinderMesh_xuviv")
+
+[node name="WheelPivot_0" type="Node3D" parent="VisualRoot" unique_id=433767835]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87487245, 0.33196035, -1.1798904)
+
+[node name="WheelSpin_0" type="Node3D" parent="VisualRoot/WheelPivot_0" unique_id=1498225648]
+
+[node name="part_3" type="MeshInstance3D" parent="VisualRoot/WheelPivot_0/WheelSpin_0" unique_id=1179894391]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0.8348724, -0.33196035, 1.1798904)
+material_override = SubResource("StandardMaterial3D_2hhcx")
+mesh = ExtResource("26_nabpq")
+
+[node name="WheelPivot_1" type="Node3D" parent="VisualRoot" unique_id=748321545]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8752189, 0.33196035, -1.1798904)
+
+[node name="WheelSpin_1" type="Node3D" parent="VisualRoot/WheelPivot_1" unique_id=1089909837]
+
+[node name="part_8" type="MeshInstance3D" parent="VisualRoot/WheelPivot_1/WheelSpin_1" unique_id=539797700]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, -0.8352189, -0.33196035, 1.1798904)
+material_override = SubResource("StandardMaterial3D_2hhcx")
+mesh = ExtResource("27_iss7p")
+
+[node name="WheelPivot_2" type="Node3D" parent="VisualRoot" unique_id=1028462839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87487245, 0.33196068, 1.3219997)
+
+[node name="WheelSpin_2" type="Node3D" parent="VisualRoot/WheelPivot_2" unique_id=1819807997]
+
+[node name="part_1" type="MeshInstance3D" parent="VisualRoot/WheelPivot_2/WheelSpin_2" unique_id=1362373855]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, 0.8348724, -0.33196068, -1.3219997)
+material_override = SubResource("StandardMaterial3D_2hhcx")
+mesh = ExtResource("28_41crx")
+
+[node name="WheelPivot_3" type="Node3D" parent="VisualRoot" unique_id=1945356043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8752189, 0.33196068, 1.3219997)
+
+[node name="WheelSpin_3" type="Node3D" parent="VisualRoot/WheelPivot_3" unique_id=2081954331]
+
+[node name="part_7" type="MeshInstance3D" parent="VisualRoot/WheelPivot_3/WheelSpin_3" unique_id=1977999259]
+transform = Transform3D(-3.85, 0, -3.3657767e-07, 0, 3.85, 0, 3.3657767e-07, 0, -3.85, -0.8352189, -0.33196068, -1.3219997)
+material_override = SubResource("StandardMaterial3D_2hhcx")
+mesh = ExtResource("29_occkn")
+
+[node name="WheelRays" type="Node3D" parent="." unique_id=494543773]
+
+[node name="WheelRay_0" type="RayCast3D" parent="WheelRays" unique_id=814682623]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87487245, 0.45196036, -1.1798904)
+target_position = Vector3(0, -0.85, 0)
+
+[node name="WheelRay_1" type="RayCast3D" parent="WheelRays" unique_id=1515344131]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8752189, 0.45196036, -1.1798904)
+target_position = Vector3(0, -0.85, 0)
+
+[node name="WheelRay_2" type="RayCast3D" parent="WheelRays" unique_id=1350051915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.87487245, 0.45196068, 1.3219997)
+target_position = Vector3(0, -0.85, 0)
+
+[node name="WheelRay_3" type="RayCast3D" parent="WheelRays" unique_id=837530183]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8752189, 0.45196068, 1.3219997)
+target_position = Vector3(0, -0.85, 0)
+
+[node name="WallKissRays" type="Node3D" parent="." unique_id=435060496]
+
+[node name="WallKissRay_0" type="RayCast3D" parent="WallKissRays" unique_id=1786148456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.62, -1.35)
+target_position = Vector3(-1, 0, 0)
+collision_mask = 2
+
+[node name="WallKissRay_1" type="RayCast3D" parent="WallKissRays" unique_id=577634893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.94, 0.62, 1.35)
+target_position = Vector3(-1, 0, 0)
+collision_mask = 2
+
+[node name="WallKissRay_2" type="RayCast3D" parent="WallKissRays" unique_id=1625833683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.62, -1.35)
+target_position = Vector3(1, 0, 0)
+collision_mask = 2
+
+[node name="WallKissRay_3" type="RayCast3D" parent="WallKissRays" unique_id=146032794]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.94, 0.62, 1.35)
+target_position = Vector3(1, 0, 0)
+collision_mask = 2
+
+[node name="WallKissRay_4" type="RayCast3D" parent="WallKissRays" unique_id=1561024706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.62, 2.08)
+target_position = Vector3(0, 0, 1)
+collision_mask = 2
+
+[node name="VehicleVfx" type="Node3D" parent="." unique_id=1219414566]
+script = ExtResource("30_80noc")
+
+[node name="TireSmokeLeft" type="GPUParticles3D" parent="VehicleVfx" unique_id=2034780309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.84, 0.16, 1.48)
+emitting = false
+amount = 88
+lifetime = 0.95
+process_material = SubResource("ParticleProcessMaterial_32hv7")
+draw_pass_1 = SubResource("SphereMesh_pdghs")
+
+[node name="TireSmokeRight" type="GPUParticles3D" parent="VehicleVfx" unique_id=1549752473]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.84, 0.16, 1.48)
+emitting = false
+amount = 88
+lifetime = 0.95
+process_material = SubResource("ParticleProcessMaterial_wpnrh")
+draw_pass_1 = SubResource("SphereMesh_gdl5y")
+
+[node name="ImpactSparks" type="GPUParticles3D" parent="VehicleVfx" unique_id=1713056462]
+physics_interpolation_mode = 2
+top_level = true
+emitting = false
+amount = 64
+lifetime = 0.55
+one_shot = true
+explosiveness = 0.96
+process_material = SubResource("ParticleProcessMaterial_pwgcy")
+draw_pass_1 = SubResource("BoxMesh_fhfjm")
+
+[node name="ImpactSparkOrb" type="MeshInstance3D" parent="VehicleVfx" unique_id=355285596]
+physics_interpolation_mode = 2
+top_level = true
+visible = false
+material_override = SubResource("StandardMaterial3D_2km1u")
+mesh = SubResource("SphereMesh_m2rb8")
+
+[node name="ImpactFlashLight" type="OmniLight3D" parent="VehicleVfx" unique_id=669250278]
+physics_interpolation_mode = 2
+top_level = true
+light_color = Color(1, 0.8784314, 0.5411765, 1)
+light_energy = 0.0
+omni_range = 10.0
+
+[node name="EngineDamageSmoke" type="GPUParticles3D" parent="VehicleVfx" unique_id=670002925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78, -1.16)
+emitting = false
+amount = 26
+lifetime = 0.95
+process_material = SubResource("ParticleProcessMaterial_kl6or")
+draw_pass_1 = SubResource("SphereMesh_tinur")
+
+[node name="SkidmarkRibbons" type="MeshInstance3D" parent="VehicleVfx" unique_id=1181884090]
+physics_interpolation_mode = 2
+top_level = true
+material_override = SubResource("StandardMaterial3D_68u61")
+cast_shadow = 0
+extra_cull_margin = 16384.0
+ignore_occlusion_culling = true

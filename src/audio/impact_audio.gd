@@ -1,50 +1,76 @@
 class_name ProceduralImpactAudio
 extends Node
 
-## High-punch procedural metallic crash, guardrail crunch, and bouncing sheet-metal part-detach audio.
-## Pre-bakes rich 16-bit PCM AudioStreamWAV buffers on _ready() and plays through a 6-voice pool.
+## Metallic crash, guardrail scrape and bouncing part-detach audio, played through a 6-voice pool
+## on the SFX bus. Each sound first looks for a real file in assets/audio/sfx/ (slots impact_crash,
+## impact_scrape, part_detach, see GameAudio). A slot without a file falls back to the baked
+## procedural placeholder when synth_audio_enabled is on, and stays silent otherwise.
 
 const SAMPLE_RATE: int = 44100
 const VOICE_COUNT: int = 6
 
+## Baked PCM buffers shared by every ProceduralImpactAudio instance (generated once, on first use).
+static var _crash_stream: AudioStreamWAV
+static var _scrape_stream: AudioStreamWAV
+static var _detach_stream: AudioStreamWAV
+
 var _players: Array[AudioStreamPlayer] = []
 var _voice_idx: int = 0
-var _crash_stream: AudioStreamWAV
-var _scrape_stream: AudioStreamWAV
-var _detach_stream: AudioStreamWAV
+var _crash_sound: AudioStream
+var _scrape_sound: AudioStream
+var _detach_sound: AudioStream
+
+## Procedural placeholder for slots that have no real file in assets/audio/sfx/. Off by default.
+@export var synth_audio_enabled: bool = false
 
 
 func _ready() -> void:
 	for i in range(VOICE_COUNT):
 		var p: AudioStreamPlayer = AudioStreamPlayer.new()
 		p.name = "ImpactVoice_%d" % i
+		p.bus = GameAudio.BUS_SFX
 		add_child(p)
 		_players.append(p)
+	if synth_audio_enabled:
+		_bake_shared_streams()
+	_crash_sound = _resolve_sound("impact_crash", _crash_stream)
+	_scrape_sound = _resolve_sound("impact_scrape", _scrape_stream)
+	_detach_sound = _resolve_sound("part_detach", _detach_stream)
 
+
+## Real file from assets/audio/sfx/ first, then the baked placeholder (null when synth audio is off).
+func _resolve_sound(slot: String, placeholder: AudioStreamWAV) -> AudioStream:
+	var file_stream: AudioStream = GameAudio.load_sfx_slot(slot, false)
+	if file_stream != null:
+		return file_stream
+	return placeholder if synth_audio_enabled else null
+
+
+static func _bake_shared_streams() -> void:
+	if _crash_stream != null:
+		return
 	_crash_stream = _bake_heavy_metal_crash_wav(0.55)
 	_scrape_stream = _bake_metal_scrape_wav(0.24)
 	_detach_stream = _bake_part_detach_bounce_wav(0.42)
 
 
-## Set to false to mute placeholder procedural crash audio until real CC0 WAVs are added.
-@export var synth_audio_enabled: bool = false
-
 func play_impact(intensity: float) -> void:
-	if not synth_audio_enabled:
+	var norm: float = clampf(intensity, 0.15, 1.0)
+	var sound: AudioStream = _crash_sound if norm >= 0.35 else _scrape_sound
+	if sound == null:
 		return
 	var p: AudioStreamPlayer = _next_player()
-	var norm: float = clampf(intensity, 0.15, 1.0)
-	p.stream = _crash_stream if norm >= 0.35 else _scrape_stream
+	p.stream = sound
 	p.volume_db = lerpf(-11.0, 1.5, norm)
 	p.pitch_scale = randf_range(0.88, 1.12) - norm * 0.10
 	p.play()
 
 
 func play_part_detach() -> void:
-	if not synth_audio_enabled:
+	if _detach_sound == null:
 		return
 	var p: AudioStreamPlayer = _next_player()
-	p.stream = _detach_stream
+	p.stream = _detach_sound
 	p.volume_db = -1.5
 	p.pitch_scale = randf_range(0.90, 1.16)
 	p.play()
@@ -56,7 +82,7 @@ func _next_player() -> AudioStreamPlayer:
 	return p
 
 
-func _bake_heavy_metal_crash_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_heavy_metal_crash_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -99,7 +125,7 @@ func _bake_heavy_metal_crash_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data)
 
 
-func _bake_metal_scrape_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_metal_scrape_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -122,7 +148,7 @@ func _bake_metal_scrape_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data)
 
 
-func _bake_part_detach_bounce_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_part_detach_bounce_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -156,7 +182,7 @@ func _bake_part_detach_bounce_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data)
 
 
-func _make_wav(pcm_data: PackedByteArray) -> AudioStreamWAV:
+static func _make_wav(pcm_data: PackedByteArray) -> AudioStreamWAV:
 	var wav: AudioStreamWAV = AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
 	wav.mix_rate = SAMPLE_RATE

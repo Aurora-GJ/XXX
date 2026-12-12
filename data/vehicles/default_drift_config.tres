@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="VehicleDriftConfig" format=3]
+
+[ext_resource type="Script" path="res://src/core/drift_config.gd" id="1_q4073"]
+
+[resource]
+script = ExtResource("1_q4073")

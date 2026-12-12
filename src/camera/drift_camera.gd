@@ -51,6 +51,7 @@ func _ready() -> void:
 	_build_aim_visuals()
 	_build_crosshair_ui()
 	if target_car != null:
+		target_car.aim_mode_input.connect(_on_aim_mode_input)
 		snap_to_target()
 
 
@@ -161,17 +162,20 @@ func trigger_fov_kick(deg_delta: float) -> void:
 	_fov_kick = clampf(_fov_kick + deg_delta, -8.0, 12.0)
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("aim_mode"):
+## Aim press / release arrive through the car's input frame, so any input provider can aim.
+func _on_aim_mode_input(pressed: bool) -> void:
+	if pressed:
 		is_aiming = true
 		_aim_yaw = _follow_yaw
 		_aim_pitch_deg = 16.0
 		if not InputHub.gamepad_active():
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	elif event.is_action_released("aim_mode"):
+	else:
 		is_aiming = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
+
+func _unhandled_input(event: InputEvent) -> void:
 	if is_aiming and event is InputEventMouseMotion:
 		var mm: InputEventMouseMotion = event as InputEventMouseMotion
 		var aim_prof: Dictionary = target_car.get_active_aim_profile() if target_car != null else {}
@@ -232,8 +236,9 @@ func _process(delta: float) -> void:
 
 	# 5. Unrestricted screen-center aim camera pose (live-tunable dist, height, FOV + Right-Stick gamepad aim!)
 	if is_aiming:
-		var rx: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_X)
-		var ry: float = Input.get_joy_axis(0, JOY_AXIS_RIGHT_Y)
+		var pad_device: int = InputHub.active_gamepad_device()
+		var rx: float = Input.get_joy_axis(pad_device, JOY_AXIS_RIGHT_X)
+		var ry: float = Input.get_joy_axis(pad_device, JOY_AXIS_RIGHT_Y)
 		var dz: float = InputHub.deadzone()
 		var r_vec: Vector2 = Vector2(rx, ry)
 		if r_vec.length() > dz:

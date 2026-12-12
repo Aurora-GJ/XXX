@@ -9,6 +9,7 @@ extends CanvasLayer
 
 var target_car: DriftCar
 
+var _ui_root: Control
 var _panel: PanelContainer
 var _close_btn: Button
 var _status_label: Label
@@ -30,6 +31,27 @@ var _active_tab: String = "vehicle"
 
 func _ready() -> void:
 	layer = 20
+	if InputHub.instance != null:
+		InputHub.instance.device_changed.connect(func(_d: int) -> void: _refresh_close_label())
+		InputHub.instance.bindings_changed.connect(_refresh_close_label)
+	_rebuild()
+
+
+## Points the panel at another car (GameManager calls this after each map load). The item tabs come
+## from the car's mounted items, so the whole panel is rebuilt.
+func set_target_car(car: DriftCar) -> void:
+	target_car = car
+	_rebuild()
+
+
+func _rebuild() -> void:
+	if _ui_root != null:
+		_ui_root.free()
+	_tab_buttons.clear()
+	_tab_pages.clear()
+	_vehicle_sliders.clear()
+	_item_sliders.clear()
+	_toggles.clear()
 	_build_ui()
 	_panel.visible = false
 	_switch_tab("vehicle")
@@ -40,10 +62,6 @@ func _input(event: InputEvent) -> void:
 	if get_tree().paused:
 		return
 	var is_tab: bool = event.is_action_pressed("toggle_tweak_panel")
-	if not is_tab and event is InputEventKey:
-		var ke: InputEventKey = event as InputEventKey
-		if ke.pressed and not ke.echo and ke.keycode == KEY_TAB:
-			is_tab = true
 	if is_tab:
 		_panel.visible = not _panel.visible
 		if _panel.visible:
@@ -73,6 +91,7 @@ func _build_ui() -> void:
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(root)
+	_ui_root = root
 
 	_panel = PanelContainer.new()
 	_panel.set_anchors_preset(Control.PRESET_RIGHT_WIDE)
@@ -111,9 +130,6 @@ func _build_ui() -> void:
 	_close_btn = _make_btn("Tab 关闭")
 	_close_btn.pressed.connect(_on_close_pressed)
 	header_row.add_child(_close_btn)
-	if InputHub.instance != null:
-		InputHub.instance.device_changed.connect(func(_d: int) -> void: _refresh_close_label())
-		InputHub.instance.bindings_changed.connect(_refresh_close_label)
 	_refresh_close_label()
 
 	_status_label = Label.new()

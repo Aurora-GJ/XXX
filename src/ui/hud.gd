@@ -5,7 +5,7 @@ extends CanvasLayer
 
 var target_car: DriftCar
 var target_cam: DriftCamera
-var target_track: ProvingTrackBuilder
+var target_track: ProvingTrackTimer
 
 var _speed_label: Label
 var _gear_label: Label
@@ -25,6 +25,15 @@ var _item_cd_bar: ProgressBar
 func _ready() -> void:
 	layer = 5
 	_build_ui()
+	if InputHub.instance != null:
+		InputHub.instance.locale_changed.connect(_on_locale_changed)
+
+
+func _on_locale_changed(_locale: String) -> void:
+	_refresh_control_prompts()
+	_preset_label.text = tr("HUD_PRESET")
+	if target_car != null:
+		_process(0.0)
 
 
 func _build_ui() -> void:
@@ -43,7 +52,7 @@ func _build_ui() -> void:
 	tl_panel.add_child(tl_box)
 
 	_preset_label = Label.new()
-	_preset_label.text = "统一漂移手感"
+	_preset_label.text = tr("HUD_PRESET")
 	_preset_label.add_theme_font_size_override("font_size", 16)
 	tl_box.add_child(_preset_label)
 
@@ -113,7 +122,7 @@ func _build_ui() -> void:
 	row1.add_child(_speed_label)
 
 	var unit_lbl: Label = Label.new()
-	unit_lbl.text = " km/h"
+	unit_lbl.text = tr("HUD_SPEED_UNIT")
 	unit_lbl.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	unit_lbl.add_theme_font_size_override("font_size", 18)
 	row1.add_child(unit_lbl)
@@ -127,7 +136,7 @@ func _build_ui() -> void:
 	br_box.add_child(row2)
 
 	_state_label = Label.new()
-	_state_label.text = "GRIP"
+	_state_label.text = tr("HUD_STATE_GRIP")
 	_state_label.add_theme_font_size_override("font_size", 18)
 	_state_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row2.add_child(_state_label)
@@ -163,7 +172,7 @@ func _build_ui() -> void:
 	bl_panel.add_child(bl_box)
 
 	_item_label = Label.new()
-	_item_label.text = "[Q] 巨型攻城炮  [E / 左键] 开炮"
+	_item_label.text = tr("HUD_ITEM_FIRE")
 	_item_label.add_theme_font_size_override("font_size", 14)
 	bl_box.add_child(_item_label)
 
@@ -183,7 +192,7 @@ func _on_prompts_changed(_dev: int) -> void:
 func _refresh_control_prompts() -> void:
 	if _help_label == null:
 		return
-	var dev_tag: String = "[手柄]" if InputHub.gamepad_active() else "[键鼠]"
+	var dev_tag: String = "[%s]" % tr("MENU_DEVICE_GAMEPAD" if InputHub.gamepad_active() else "MENU_DEVICE_KEYBOARD")
 	var p_fwd: String = InputHub.prompt_for("move_forward")
 	var p_bwd: String = InputHub.prompt_for("move_backward")
 	var p_sl: String = InputHub.prompt_for("steer_left")
@@ -197,10 +206,14 @@ func _refresh_control_prompts() -> void:
 	var p_twk: String = InputHub.prompt_for("toggle_tweak_panel")
 	var p_tel: String = InputHub.prompt_for("toggle_telemetry")
 	var p_pau: String = InputHub.prompt_for("pause_game")
+	var p_drone: String = InputHub.prompt_for("toggle_drone_cam")
 	var aim_extra: String = "+RS" if InputHub.gamepad_active() else ""
-	_help_label.text = "%s %s/%s 油门刹车 | %s/%s 转向 | %s 起漂 | %s 氮气 | %s 装卸 | %s 开炮\n%s%s 360°瞄准 | %s 复位 | %s 调参 | %s 遥测 | %s 暂停" % [
-		dev_tag, p_fwd, p_bwd, p_sl, p_sr, p_drift, p_boost, p_eq, p_fire,
-		p_aim, aim_extra, p_rst, p_twk, p_tel, p_pau
+	# Tweak panel and telemetry only exist in debug builds, so release builds leave their prompts out.
+	var dev_prompts: String = "%s %s | %s %s | " % [p_twk, tr("HUD_DEV_TWEAK"), p_tel, tr("HUD_DEV_TELEMETRY")] if GameManager.is_dev_tools_enabled() else ""
+	_help_label.text = "%s %s/%s %s | %s/%s %s | %s %s | %s %s | %s %s | %s %s\n%s%s %s | %s %s | %s%s %s | %s %s" % [
+		dev_tag, p_fwd, p_bwd, tr("HUD_THROTTLE"), p_sl, p_sr, tr("HUD_STEERING"),
+		p_drift, tr("HUD_DRIFT_ACTION"), p_boost, tr("HUD_BOOST_ACTION"), p_eq, tr("HUD_EQUIP_ACTION"), p_fire, tr("HUD_FIRE_ACTION"),
+		p_aim, aim_extra, tr("HUD_AIM_ACTION"), p_rst, tr("HUD_RESET_ACTION"), dev_prompts, p_drone, tr("HUD_DRONE_ACTION"), p_pau, tr("HUD_PAUSE_ACTION")
 	]
 
 
@@ -216,6 +229,13 @@ func _process(_delta: float) -> void:
 	_slip_label.text = "β %.1f°" % absf(target_car.actual_slip_deg)
 
 	var state_str: String = ctrl.get_state_label()
+	match state_str:
+		"DRIFT READY": state_str = tr("HUD_STATE_READY")
+		"REVERSE DRIFT": state_str = tr("HUD_STATE_REVERSE_DRIFT")
+		"OVERDRIFT": state_str = tr("HUD_STATE_OVERDRIFT")
+		"DRIFTING": state_str = tr("HUD_STATE_DRIFTING")
+		"RECOVERING": state_str = tr("HUD_STATE_RECOVERING")
+		"GRIP": state_str = tr("HUD_STATE_GRIP")
 	if ctrl.drift_tier > 0 and ctrl.is_drifting():
 		state_str += " T%d" % ctrl.drift_tier
 	if ctrl.boost_timer > 0.0:
@@ -232,14 +252,15 @@ func _process(_delta: float) -> void:
 		_state_label.modulate = Color("#F8FAFC")
 
 	_flux_bar.value = ctrl.flux_energy
-	_flux_text.text = "FLUX %d%%" % int(roundf(ctrl.flux_energy))
+	_flux_text.text = tr("HUD_FLUX") % int(roundf(ctrl.flux_energy))
 
-	var custom_tag: String = " [我的默认]" if VehicleDriftConfig.has_user_default() else " [出厂]"
-	_preset_label.text = "统一漂移手感%s" % custom_tag
+	var uses_custom: bool = GameManager.is_dev_tools_enabled() and VehicleDriftConfig.has_user_default()
+	var custom_tag: String = " [%s]" % tr("HUD_CUSTOM_DEFAULT" if uses_custom else "HUD_FACTORY_DEFAULT")
+	_preset_label.text = "%s%s" % [tr("HUD_PRESET"), custom_tag]
 
 	if target_cam != null and target_cam.is_aiming:
 		_aim_hint_label.visible = true
-		_aim_hint_label.text = "360° 自由瞄准中 | 射程上限 %dm%s" % [int(roundf(target_cam.active_max_range_m)), " (锁边)" if target_cam.aim_clamped else ""]
+		_aim_hint_label.text = tr("HUD_AIMING") % [int(roundf(target_cam.active_max_range_m)), tr("HUD_AIM_CLAMPED") if target_cam.aim_clamped else ""]
 	else:
 		_aim_hint_label.visible = false
 
@@ -247,11 +268,11 @@ func _process(_delta: float) -> void:
 		if target_track.finish_banner_timer > 0.0:
 			_track_timer_label.visible = true
 			_track_timer_label.modulate = Color("#FFD166")
-			_track_timer_label.text = "赛道完成! %.2fs  (最佳 %.2fs)" % [target_track.last_finish_sec, target_track.best_time_sec]
+			_track_timer_label.text = tr("HUD_RACE_FINISHED") % [target_track.last_finish_sec, target_track.best_time_sec]
 		elif target_track.is_run_active:
 			_track_timer_label.visible = true
 			_track_timer_label.modulate = Color("#34D399")
-			_track_timer_label.text = "赛道计时  %.2fs" % target_track.run_time_sec
+			_track_timer_label.text = tr("HUD_RACE_TIMER") % target_track.run_time_sec
 		else:
 			_track_timer_label.visible = false
 

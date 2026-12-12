@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="MapRegistry" format=3]
+
+[ext_resource type="Script" path="res://src/core/map_definition.gd" id="1_mxiwm"]
+[ext_resource type="Resource" path="res://data/maps/drift_arena.tres" id="2_4a5aj"]
+[ext_resource type="Resource" path="res://data/maps/frozen_drift_arena.tres" id="3_b7dws"]
+[ext_resource type="Script" path="res://src/core/map_registry.gd" id="4_e8mht"]
+
+[resource]
+script = ExtResource("4_e8mht")
+maps = Array[ExtResource("1_mxiwm")]([ExtResource("2_4a5aj"), ExtResource("3_b7dws")])
+default_map_id = &"drift_arena"

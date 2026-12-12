@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="MapDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/map_previews/proving_ground.png" id="1_gjxyc"]
+[ext_resource type="Script" path="res://src/core/map_definition.gd" id="2_oot4l"]
+
+[resource]
+script = ExtResource("2_oot4l")
+map_id = &"drift_arena"
+scene_path = "res://scenes/tracks/drift_arena.tscn"
+title = "MAP_PROVING_TITLE"
+subtitle = "MAP_PROVING_SUBTITLE"
+description = "MAP_PROVING_DESCRIPTION"
+facts = "MAP_PROVING_FACTS"
+preview = ExtResource("1_gjxyc")

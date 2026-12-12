@@ -1,55 +1,93 @@
 class_name VehicleAudio
 extends Node
 
-## Zero-asset procedural vehicle sound engine:
-## 1. Continuous V8 engine loop with simulated 5-speed RPM & reverse gear whine
-## 2. Continuous band-pass rubber tire screech modulated by slip angle & speed
-## 3. Crisp arcade one-shots for drift toggle, whip-snap turbo flutter, and nitro boost fire
+## Vehicle sound engine, played through the SFX bus:
+## 1. Continuous engine loop with simulated 5-speed RPM & reverse gear whine
+## 2. Continuous tire screech modulated by slip angle & speed
+## 3. Arcade one-shots for drift toggle, whip-snap turbo flutter, and nitro boost fire
+##
+## Each sound first looks for a real file in assets/audio/sfx/ (slots engine_loop, tire_screech_loop,
+## drift_toggle, whip_snap, boost_fire, see GameAudio). A slot without a file falls back to the baked
+## procedural placeholder when synth_audio_enabled is on, and stays silent otherwise.
 
 const SAMPLE_RATE: int = 44100
+
+## Baked PCM buffers shared by every VehicleAudio instance. They are generated once, the first time
+## a car with synth audio enabled enters the tree, instead of once per car.
+static var _engine_loop_stream: AudioStreamWAV
+static var _screech_loop_stream: AudioStreamWAV
+static var _whip_stream: AudioStreamWAV
+static var _boost_stream: AudioStreamWAV
+static var _toggle_stream: AudioStreamWAV
 
 var _engine_player: AudioStreamPlayer
 var _screech_player: AudioStreamPlayer
 var _sfx_player: AudioStreamPlayer
 
-var _whip_stream: AudioStreamWAV
-var _boost_stream: AudioStreamWAV
-var _toggle_stream: AudioStreamWAV
+var _toggle_sound: AudioStream
+var _whip_sound: AudioStream
+var _boost_sound: AudioStream
 
 var _smooth_screech_vol: float = 0.0
 
 
-## Set to false to mute placeholder procedural loops until real CC0 WAV/OGG assets are dropped into assets/audio/sfx/.
+## Procedural placeholder for slots that have no real file in assets/audio/sfx/. Off by default.
 @export var synth_audio_enabled: bool = false
+## Engine and tire-screech loops. DriftCar turns these off for non-player target cars.
+@export var continuous_loops_enabled: bool = true
 
 func _ready() -> void:
-	_engine_player = AudioStreamPlayer.new()
-	_engine_player.name = "EngineLoop"
-	_engine_player.stream = _bake_v8_engine_loop(0.5)
-	_engine_player.volume_db = -80.0
-	add_child(_engine_player)
-	if synth_audio_enabled:
-		_engine_player.play()
-
-	_screech_player = AudioStreamPlayer.new()
-	_screech_player.name = "TireScreechLoop"
-	_screech_player.stream = _bake_tire_screech_loop(1.2)
-	_screech_player.volume_db = -80.0
-	add_child(_screech_player)
-	if synth_audio_enabled:
-		_screech_player.play()
-
 	_sfx_player = AudioStreamPlayer.new()
 	_sfx_player.name = "ArcadeSfxPlayer"
+	_sfx_player.bus = GameAudio.BUS_SFX
 	add_child(_sfx_player)
+	if synth_audio_enabled:
+		_bake_shared_streams()
+	_toggle_sound = _resolve_sound("drift_toggle", false, _toggle_stream)
+	_whip_sound = _resolve_sound("whip_snap", false, _whip_stream)
+	_boost_sound = _resolve_sound("boost_fire", false, _boost_stream)
+	if not continuous_loops_enabled:
+		return
+	var engine_sound: AudioStream = _resolve_sound("engine_loop", true, _engine_loop_stream)
+	var screech_sound: AudioStream = _resolve_sound("tire_screech_loop", true, _screech_loop_stream)
+	if engine_sound != null or screech_sound != null:
+		_engine_player = _start_loop_player("EngineLoop", engine_sound)
+		_screech_player = _start_loop_player("TireScreechLoop", screech_sound)
 
+
+## Real file from assets/audio/sfx/ first, then the baked placeholder (null when synth audio is off).
+func _resolve_sound(slot: String, looping: bool, placeholder: AudioStreamWAV) -> AudioStream:
+	var file_stream: AudioStream = GameAudio.load_sfx_slot(slot, looping)
+	if file_stream != null:
+		return file_stream
+	return placeholder if synth_audio_enabled else null
+
+
+static func _bake_shared_streams() -> void:
+	if _engine_loop_stream != null:
+		return
+	_engine_loop_stream = _bake_v8_engine_loop(0.5)
+	_screech_loop_stream = _bake_tire_screech_loop(1.2)
 	_whip_stream = _bake_whip_snap_wav(0.18)
 	_boost_stream = _bake_boost_whoosh_wav(0.45)
 	_toggle_stream = _bake_toggle_click_wav(0.045)
 
 
+func _start_loop_player(player_name: String, stream: AudioStream) -> AudioStreamPlayer:
+	var player: AudioStreamPlayer = AudioStreamPlayer.new()
+	player.name = player_name
+	player.stream = stream
+	player.volume_db = -80.0
+	player.bus = GameAudio.BUS_SFX
+	add_child(player)
+	if stream != null:
+		player.play()
+	return player
+
+
 func update_continuous(delta: float, speed_kmh: float, signed_speed_mps: float, slip_deg: float, grounded_wheels: int, drift_tier: int, is_boosting: bool) -> void:
-	if not synth_audio_enabled:
+	# Loop players only exist when continuous loops are enabled and at least one loop has a sound.
+	if _engine_player == null:
 		return
 	# 1. Engine RPM & pitch modulation (5-gear sawtooth cadence + boost/tier lift)
 	var gear_frac: float = fmod(speed_kmh, 52.0) / 52.0
@@ -79,33 +117,33 @@ func update_continuous(delta: float, speed_kmh: float, signed_speed_mps: float, 
 
 
 func play_drift_toggle(entering: bool) -> void:
-	if not synth_audio_enabled:
+	if _toggle_sound == null:
 		return
-	_sfx_player.stream = _toggle_stream
+	_sfx_player.stream = _toggle_sound
 	_sfx_player.volume_db = -8.0
 	_sfx_player.pitch_scale = 1.18 if entering else 0.84
 	_sfx_player.play()
 
 
 func play_whip_snap() -> void:
-	if not synth_audio_enabled:
+	if _whip_sound == null:
 		return
-	_sfx_player.stream = _whip_stream
+	_sfx_player.stream = _whip_sound
 	_sfx_player.volume_db = -4.0
 	_sfx_player.pitch_scale = randf_range(0.95, 1.10)
 	_sfx_player.play()
 
 
 func play_boost_fire(tier: int) -> void:
-	if not synth_audio_enabled:
+	if _boost_sound == null:
 		return
-	_sfx_player.stream = _boost_stream
+	_sfx_player.stream = _boost_sound
 	_sfx_player.volume_db = -3.0 if tier >= 2 else -6.0
 	_sfx_player.pitch_scale = 0.92 + float(tier) * 0.12
 	_sfx_player.play()
 
 
-func _bake_v8_engine_loop(duration_sec: float) -> AudioStreamWAV:
+static func _bake_v8_engine_loop(duration_sec: float) -> AudioStreamWAV:
 	# Integer number of cycles for 100% click-free seamless loop
 	var base_freq: float = 64.0
 	var n: int = int(roundf(duration_sec * base_freq)) * int(roundf(float(SAMPLE_RATE) / base_freq))
@@ -131,7 +169,7 @@ func _bake_v8_engine_loop(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data, true)
 
 
-func _bake_tire_screech_loop(duration_sec: float) -> AudioStreamWAV:
+static func _bake_tire_screech_loop(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -182,7 +220,7 @@ func _bake_tire_screech_loop(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data, true)
 
 
-func _bake_whip_snap_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_whip_snap_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -203,7 +241,7 @@ func _bake_whip_snap_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data, false)
 
 
-func _bake_boost_whoosh_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_boost_whoosh_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -225,7 +263,7 @@ func _bake_boost_whoosh_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data, false)
 
 
-func _bake_toggle_click_wav(duration_sec: float) -> AudioStreamWAV:
+static func _bake_toggle_click_wav(duration_sec: float) -> AudioStreamWAV:
 	var n: int = int(SAMPLE_RATE * duration_sec)
 	var data: PackedByteArray = PackedByteArray()
 	data.resize(n * 2)
@@ -238,7 +276,7 @@ func _bake_toggle_click_wav(duration_sec: float) -> AudioStreamWAV:
 	return _make_wav(data, false)
 
 
-func _make_wav(pcm_data: PackedByteArray, looping: bool) -> AudioStreamWAV:
+static func _make_wav(pcm_data: PackedByteArray, looping: bool) -> AudioStreamWAV:
 	var wav: AudioStreamWAV = AudioStreamWAV.new()
 	wav.format = AudioStreamWAV.FORMAT_16_BITS
 	wav.mix_rate = SAMPLE_RATE

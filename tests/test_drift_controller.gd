@@ -23,6 +23,7 @@ func _init() -> void:
 	_test_counter_tap_no_whip()
 	_test_counter_seamless_chain()
 	_test_boost_additive_and_brake_cancel()
+	_test_wall_kiss_flux_multiplier()
 
 	if _failures == 0:
 		print("=== ALL TESTS PASSED ===")
@@ -33,7 +34,7 @@ func _init() -> void:
 
 
 func _test_presets() -> void:
-	var cfg: VehicleDriftConfig = VehicleDriftConfig.new()
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	_assert(is_equal_approx(cfg.max_forward_speed, 74.0), "Unified default max_forward_speed = 74.0")
 	_assert(cfg.hold_to_drift == false, "Default hold_to_drift = false (Space toggle)")
 	var cannon: GiantCannonItem = GiantCannonItem.new()
@@ -44,7 +45,7 @@ func _test_presets() -> void:
 
 
 func _test_progressive_entry_and_release_widen() -> void:
-	var cfg: VehicleDriftConfig = VehicleDriftConfig.new()
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	var ctrl: DriftController = DriftController.new()
 	var inp: VehicleInput = VehicleInput.new()
 
@@ -72,7 +73,7 @@ func _test_progressive_entry_and_release_widen() -> void:
 
 
 func _test_counter_tap_no_whip() -> void:
-	var cfg: VehicleDriftConfig = VehicleDriftConfig.new()
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	var ctrl: DriftController = DriftController.new()
 	var inp: VehicleInput = VehicleInput.new()
 
@@ -99,7 +100,7 @@ func _test_counter_tap_no_whip() -> void:
 
 
 func _test_counter_seamless_chain() -> void:
-	var cfg: VehicleDriftConfig = VehicleDriftConfig.new()
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	var ctrl: DriftController = DriftController.new()
 	var inp: VehicleInput = VehicleInput.new()
 
@@ -127,7 +128,7 @@ func _test_counter_seamless_chain() -> void:
 
 
 func _test_boost_additive_and_brake_cancel() -> void:
-	var cfg: VehicleDriftConfig = VehicleDriftConfig.new()
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	var ctrl: DriftController = DriftController.new()
 	var inp: VehicleInput = VehicleInput.new()
 
@@ -152,3 +153,27 @@ func _test_boost_additive_and_brake_cancel() -> void:
 	inp.reverse = 1.0
 	ctrl.step(DT, inp, cfg, 45.0, ctrl.signed_beta_deg, 4, false)
 	_assert(ctrl.boost_timer == 0.0, "T-DRIFT-BRAKE-NO-SPIN: braking immediately cancels active boost")
+
+
+func _test_wall_kiss_flux_multiplier() -> void:
+	var cfg: VehicleDriftConfig = VehicleDriftConfig.create_default()
+	var plain_ctrl: DriftController = DriftController.new()
+	var wall_ctrl: DriftController = DriftController.new()
+	var plain_input: VehicleInput = VehicleInput.new()
+	var wall_input: VehicleInput = VehicleInput.new()
+	plain_input.throttle = 1.0
+	plain_input.steer = 1.0
+	plain_input.drift_toggle_pressed = true
+	wall_input.throttle = 1.0
+	wall_input.steer = 1.0
+	wall_input.drift_toggle_pressed = true
+	plain_ctrl.step(DT, plain_input, cfg, 40.0, 0.0, 4, false)
+	wall_ctrl.step(DT, wall_input, cfg, 40.0, 0.0, 4, false)
+	plain_input.clear_edges()
+	wall_input.clear_edges()
+	plain_ctrl.step(DT, plain_input, cfg, 40.0, 30.0, 4, false)
+	wall_ctrl.step(DT, wall_input, cfg, 40.0, 30.0, 4, true)
+	var plain_flux: float = plain_ctrl.flux_energy
+	var wall_flux: float = wall_ctrl.flux_energy
+	_assert(wall_flux > plain_flux, "Wall-kiss state increases FLUX charge")
+	_assert(is_equal_approx(wall_flux / plain_flux, cfg.wall_kiss_flux_mult), "Wall-kiss FLUX uses configured multiplier (%.2fx)" % (wall_flux / plain_flux))

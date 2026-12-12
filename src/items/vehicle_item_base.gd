@@ -90,7 +90,7 @@ func get_aim_profile() -> Dictionary:
 func get_hud_status() -> Dictionary:
 	return {
 		"equipped": is_equipped,
-		"label": display_name,
+		"label": tr(display_name),
 		"color": Color("#34D399"),
 		"ready_ratio": 1.0 if is_equipped else 0.0,
 		"cooldown_left": 0.0,
@@ -104,3 +104,18 @@ func set_equipped(equip: bool) -> void:
 
 func on_vehicle_reset() -> void:
 	set_equipped(is_equipped)
+
+
+func on_mounted() -> void:
+	pass
+
+
+func on_unmounted() -> void:
+	pass
+
+
+## Called by the owning DriftCar every physics tick with that tick's input frame.
+## Items react to its edge flags (equip_item_pressed, fire_item_pressed, aim_mode_*) here
+## instead of reading global input, so local, AI, replay or network providers all drive them.
+func handle_vehicle_input(_input: VehicleInput) -> void:
+	pass

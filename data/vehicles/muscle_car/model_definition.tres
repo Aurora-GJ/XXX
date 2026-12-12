@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="VehicleModelDefinition" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://src/vehicle/vehicle_model_definition.gd" id="1_model_definition"]
+[ext_resource type="PackedScene" path="res://assets/models/vehicles/car_muscle_gray.glb" id="2_model_scene"]
+
+[resource]
+script = ExtResource("1_model_definition")
+model_scene = ExtResource("2_model_scene")
+processed_meshes_dir = "res://data/vehicles/muscle_car"
+wheel_part_map = {"part_3": 0, "part_8": 1, "part_1": 2, "part_7": 3}
+window_parts = PackedStringArray("part_16", "part_17", "part_18", "part_19", "part_20", "part_21")
+taillight_parts = PackedStringArray("part_0", "part_4", "part_5", "part_6")
+accent_parts = PackedStringArray("part_22")
+part_to_socket = {
+"part_10": "socket_front_bumper",
+"part_23": "socket_rear_bumper",
+"part_9": "socket_hood",
+"part_22": "socket_spoiler",
+"part_13": "socket_door_left",
+"part_14": "socket_door_right",
+"part_11": "socket_fender_fl",
+"part_12": "socket_fender_fr",
+"part_24": "socket_fender_rl",
+"part_25": "socket_fender_rr",
+"part_15": "socket_roof_shell",
+"part_16": "socket_roof_shell",
+"part_17": "socket_roof_shell",
+"part_18": "socket_roof_shell",
+"part_19": "socket_roof_shell",
+"part_20": "socket_roof_shell",
+"part_21": "socket_roof_shell"
+}

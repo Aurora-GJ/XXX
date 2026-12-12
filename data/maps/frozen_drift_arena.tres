@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="MapDefinition" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/ui/map_previews/frozen_crater.png" id="1_ipoib"]
+[ext_resource type="Script" path="res://src/core/map_definition.gd" id="2_sxon4"]
+
+[resource]
+script = ExtResource("2_sxon4")
+map_id = &"frozen_drift_arena"
+scene_path = "res://scenes/tracks/frozen_drift_arena.tscn"
+title = "MAP_FROZEN_TITLE"
+subtitle = "MAP_FROZEN_SUBTITLE"
+description = "MAP_FROZEN_DESCRIPTION"
+facts = "MAP_FROZEN_FACTS"
+preview = ExtResource("1_ipoib")
+tint = Color(0.56078434, 0.7647059, 0.8627451, 1)

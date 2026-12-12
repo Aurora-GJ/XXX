@@ -1,0 +1,27 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://src/core/game_manager.gd" id="1_game_manager"]
+[ext_resource type="Resource" path="res://data/maps/map_registry.tres" id="2_map_registry"]
+[ext_resource type="Script" path="res://src/ui/hud.gd" id="3_hud"]
+[ext_resource type="Script" path="res://src/ui/menu_system.gd" id="6_menu"]
+[ext_resource type="Script" path="res://src/ui/loading_overlay.gd" id="7_loading"]
+
+[node name="Main" type="Node"]
+process_mode = 3
+script = ExtResource("1_game_manager")
+map_registry = ExtResource("2_map_registry")
+
+[node name="WorldRoot" type="Node3D" parent="."]
+process_mode = 1
+
+[node name="UIRoot" type="Node" parent="."]
+process_mode = 1
+
+[node name="ArcadeHud" type="CanvasLayer" parent="UIRoot"]
+script = ExtResource("3_hud")
+
+[node name="GameMenuSystem" type="CanvasLayer" parent="UIRoot"]
+script = ExtResource("6_menu")
+
+[node name="LoadingOverlay" type="CanvasLayer" parent="UIRoot"]
+script = ExtResource("7_loading")

@@ -1,9 +1,12 @@
 class_name VehicleDriftConfig
 extends Resource
 
-## Locked 2026-12-03 drift feel baseline (Flow default) + 3 presets + user default persistence.
+## Locked 2026-12-03 unified drift feel baseline and debug-only user-default persistence.
+## The project-wide default instance lives in DEFAULT_RESOURCE_PATH and is editable in the Inspector.
+## Values in that file must stay equal to the locked defaults below.
 
 const USER_DEFAULT_PATH: String = "user://custom_default_config.json"
+const DEFAULT_RESOURCE_PATH: String = "res://data/vehicles/default_drift_config.tres"
 
 @export_group("Speed & Accel")
 @export var max_forward_speed: float = 74.0
@@ -19,13 +22,11 @@ const USER_DEFAULT_PATH: String = "user://custom_default_config.json"
 @export var min_drift_speed: float = 7.5
 @export var min_reverse_drift_speed: float = 6.0
 @export var max_slip_angle_deg: float = 52.0
-@export var drift_max_yaw_rate: float = 3.1
 @export var slip_response_rate: float = 9.0
 @export var counter_steer_response_rate: float = 14.0
 @export var drift_angle_return_rate: float = 38.0
 @export var drift_end_hold_sec: float = 0.06
 @export var drift_arm_timeout_sec: float = 0.0
-@export var whip_snap_hold_sec: float = 0.14
 @export var whip_snap_impulse: float = 3.0
 
 @export_group("Progressive Slip & Curvature")
@@ -48,9 +49,6 @@ const USER_DEFAULT_PATH: String = "user://custom_default_config.json"
 
 @export_group("Input & Reverse")
 @export var hold_to_drift: bool = false
-@export var spin_flip_enabled: bool = false
-@export var spin_flip_min_speed: float = 12.0
-@export var spin_rate: float = 10.0
 @export var screen_relative_steer: bool = true
 
 @export_group("FLUX & Boosts")
@@ -71,8 +69,10 @@ const USER_DEFAULT_PATH: String = "user://custom_default_config.json"
 @export var manual_boost_sec: float = 1.2
 
 @export_group("Walls")
+## Wall proximity and grace period used by the drift wall-kiss detector.
 @export var wall_kiss_distance: float = 1.8
 @export var wall_forgiveness_sec: float = 0.35
+## Tangential speed loss in m/s^2 while in horizontal wall contact.
 @export var wall_scrape_decel: float = 11.0
 
 @export_group("Camera")
@@ -86,21 +86,37 @@ const USER_DEFAULT_PATH: String = "user://custom_default_config.json"
 
 @export_group("Vehicle Physics & Suspension")
 @export var car_mass_kg: float = 1450.0
-@export var com_height_m: float = 0.32
 @export var engine_power_kw: float = 460.0
 @export var launch_force_n: float = 13800.0
 @export var aero_drag_coeff: float = 0.52
 @export var aero_downforce_coeff: float = 0.0055
+## Tire coefficients are normalized against these defaults in DriftCar so the baseline is unchanged.
 @export var tire_mu_grip: float = 1.15
 @export var tire_mu_drift: float = 1.95
-@export var tire_corner_stiffness: float = 6.5
 @export var suspension_damping_ratio: float = 0.70
 @export var suspension_rebound_mult: float = 1.6
+
+@export_group("Reserved / Future")
+## Not read by DriftController or DriftCar yet. Kept so saved resources and future features keep their values.
+## Changing these has no effect on handling today.
+@export var drift_max_yaw_rate: float = 3.1
+@export var whip_snap_hold_sec: float = 0.14
+@export var spin_flip_enabled: bool = false
+@export var spin_flip_min_speed: float = 12.0
+@export var spin_rate: float = 10.0
+@export var com_height_m: float = 0.32
+@export var tire_corner_stiffness: float = 6.5
 @export var tunnel_min_wall_speed_kmh: float = 150.0
 @export var tunnel_min_ceiling_speed_kmh: float = 190.0
 
 ## Saved per-item tweak overrides loaded from user://custom_default_config.json (item_id -> Dictionary)
 var saved_item_configs: Dictionary = {}
+
+
+## Fresh copy of the project default resource. Each car gets its own copy so live tweaks stay per car.
+static func create_default() -> VehicleDriftConfig:
+	var base: VehicleDriftConfig = load(DEFAULT_RESOURCE_PATH) as VehicleDriftConfig
+	return base.duplicate() as VehicleDriftConfig
 
 
 static func get_tweak_schema() -> Array[Dictionary]:
@@ -145,7 +161,7 @@ static func get_toggle_schema() -> Array[Dictionary]:
 
 
 func reset_to_factory_defaults() -> void:
-	var fresh: VehicleDriftConfig = VehicleDriftConfig.new()
+	var fresh: VehicleDriftConfig = VehicleDriftConfig.create_default()
 	for prop in get_property_list():
 		var prop_name: String = String(prop["name"])
 		var usage: int = int(prop["usage"])

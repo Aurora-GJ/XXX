@@ -20,6 +20,17 @@ func _ready() -> void:
 		target_car.telemetry_event.connect(_on_event)
 
 
+## Follows another car and camera (GameManager calls this after each map load).
+func set_targets(car: DriftCar, cam: DriftCamera) -> void:
+	if target_car != null and is_instance_valid(target_car) and target_car.telemetry_event.is_connected(_on_event):
+		target_car.telemetry_event.disconnect(_on_event)
+	target_car = car
+	target_cam = cam
+	_events.clear()
+	if target_car != null:
+		target_car.telemetry_event.connect(_on_event)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("toggle_telemetry"):
 		_panel.visible = not _panel.visible

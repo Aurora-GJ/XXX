@@ -1,0 +1,132 @@
+keys,zh_CN,en
+GAME_TAGLINE,漂移即一切   ·   街机漂移试驾,Drifting is all   ·   Arcade drift driving
+MENU_START,开始游戏,Start game
+MENU_SETTINGS,设置,Settings
+MENU_QUIT,退出游戏,Quit game
+MAP_SELECT_TITLE,选择地图,Select a map
+MENU_BACK,返回,Back
+MAP_CURRENT,当前地图,Current map
+MENU_PAUSED,游戏已暂停,Game paused
+MENU_RESUME,继续游戏,Resume
+MENU_RESET_CAR,重置车辆,Reset car
+MENU_SELECT_MAP,选择地图,Select map
+MENU_RETURN_TITLE,返回开始界面,Return to title
+MENU_RESULTS,对局完成,Session complete
+MENU_RESTART,重新开始,Restart
+SETTINGS_GENERAL_DISPLAY,通用与画面,General and display
+SETTINGS_LANGUAGE,语言,Language
+SETTINGS_CONTROLS,键鼠 / 手柄键位,Keyboard / gamepad controls
+SETTINGS_FULLSCREEN,全屏显示,Fullscreen
+SETTINGS_VSYNC,垂直同步 (VSync),Vertical sync (VSync)
+SETTINGS_WINDOW_RESOLUTION,窗口分辨率（窗口模式生效）,Window resolution (windowed mode)
+SETTINGS_FPS_CAP,帧率上限,Frame rate limit
+SETTINGS_QUALITY_PRESET,画质预设（阴影 / 抗锯齿 / 渲染分辨率）,Quality preset (shadows / antialiasing / render scale)
+SETTINGS_MASTER_VOLUME,主音量,Master volume
+SETTINGS_SFX_VOLUME,音效音量,SFX volume
+SETTINGS_MUSIC_VOLUME,音乐音量,Music volume
+SETTINGS_INVERT_Y,反转瞄准 Y 轴（上下反向）,Invert aim Y axis
+SETTINGS_PAD_SENSITIVITY,手柄右摇杆瞄准灵敏度,Gamepad right-stick aim sensitivity
+SETTINGS_STICK_DEADZONE,手柄摇杆死区,Gamepad stick deadzone
+SETTINGS_DISPLAY,显示,Display
+SETTINGS_QUALITY,画质,Quality
+SETTINGS_AUDIO,音频,Audio
+SETTINGS_INPUT,操控,Controls
+SETTINGS_ACTION,操作,Action
+SETTINGS_KEYBOARD,键鼠,Keyboard and mouse
+SETTINGS_GAMEPAD,手柄,Gamepad
+SETTINGS_RESTORE_BINDINGS,恢复默认键位,Restore default bindings
+SETTINGS_NO_LIMIT,无限制,Unlimited
+MENU_COUNTDOWN,准备开始,Get ready
+RESULTS_HEADING,比赛结果,Results
+RESULTS_RESTART,重新开始,Restart
+LOADING_HEADING,加载中,Loading
+LOADING_READ_MAP,正在读取地图资源…,Reading map resources…
+LOADING_BUILD_WORLD,正在生成地形与道具…,Building terrain and props…
+LOADING_PROGRESS,正在读取地图资源…,Loading map resources…
+HUD_PRESET,统一漂移手感,Unified drift handling
+HUD_GRIP,抓地,Grip
+HUD_DRIFT,漂移,Drift
+HUD_SPEED_UNIT, km/h, km/h
+HUD_ITEM_CANNON,巨型攻城炮,Giant siege cannon
+HUD_ITEM_FIRE,[Q] 巨型攻城炮  [E / 左键] 开炮,[Q] Giant siege cannon  [E / left click] Fire
+HUD_DEV_TWEAK,调参,Tweak
+HUD_DEV_TELEMETRY,遥测,Telemetry
+HUD_THROTTLE,油门刹车,Throttle and brake
+HUD_STEERING,转向,Steering
+HUD_DRIFT_ACTION,起漂,Drift
+HUD_BOOST_ACTION,氮气,Boost
+HUD_EQUIP_ACTION,装卸,Equip
+HUD_FIRE_ACTION,开炮,Fire
+HUD_AIM_ACTION,360°瞄准,360° aim
+HUD_RESET_ACTION,复位,Reset
+HUD_DRONE_ACTION,无人机视角,Drone camera
+HUD_PAUSE_ACTION,暂停,Pause
+HUD_AIMING,360° 自由瞄准中 | 射程上限 %dm%s,360° free aim | range limit %d m%s
+HUD_AIM_CLAMPED, (锁边), (range clamped)
+HUD_RACE_FINISHED,赛道完成! %.2fs  (最佳 %.2fs),Track complete! %.2f s  (best %.2f s)
+HUD_RACE_TIMER,赛道计时  %.2fs,Track time  %.2f s
+MENU_DEVICE_GAMEPAD,手柄,Gamepad
+MENU_DEVICE_KEYBOARD,键鼠,Keyboard and mouse
+MENU_NAV_GAMEPAD,手柄   LS / 十字键 导航   ·   A 确认   ·   B 返回   ·   LB / RB 切换分页,Gamepad   LS / D-pad navigate   ·   A confirm   ·   B back   ·   LB / RB change tabs
+MENU_NAV_KEYBOARD,键鼠   方向键 / 鼠标 导航   ·   Enter / 左键 确认   ·   Esc 返回,Keyboard and mouse   Arrow keys / mouse navigate   ·   Enter / left click confirm   ·   Esc back
+REBIND_PROMPT,正在修改 [%s]\n请按下新的%s...\n(%s),Rebinding [%s]\nPress a new %s...\n(%s)
+REBIND_PROMPT_ERROR,%s\n请按下其他按键，或取消修改。,%s\nPress another input or cancel.
+REBIND_CANCEL_KEYBOARD,手柄按 B 取消,Press gamepad B to cancel
+REBIND_CANCEL_GAMEPAD,按 Esc 取消,Press Esc to cancel
+REBIND_PROMPT_KEYBOARD,键盘按键 / 鼠标按键,keyboard or mouse button
+REBIND_PROMPT_GAMEPAD,手柄按键 / 扳机 / 摇杆,gamepad button / trigger / stick
+REBIND_STATUS_SAVED,键位已更新,Binding updated
+MAP_PROVING_TITLE,原试车场,Proving Ground
+MAP_PROVING_SUBTITLE,PROVING GROUND,PROVING GROUND
+MAP_PROVING_DESCRIPTION,阳光海岸的混凝土试车场，带连接赛道、漂移训练圈、炮台靶车和方块金字塔。,A sunny concrete proving ground with a connected circuit drift ring cannon targets and a cube pyramid.
+MAP_PROVING_FACTS,460 × 460 m   ·   沥青 / 混凝土   ·   计时赛道,460 × 460 m   ·   Asphalt / concrete   ·   Timed circuit
+MAP_FROZEN_TITLE,雪地漂移场,Frozen Drift Arena
+MAP_FROZEN_SUBTITLE,FROZEN CRATER,FROZEN CRATER
+MAP_FROZEN_DESCRIPTION,冰崖环绕的雪原陨坑，中央信标塔、洼地与高台，散落的木箱、油桶和路锥都能撞飞。,A snowy crater ringed by ice cliffs with a beacon tower basin and plateau. Scattered crates barrels and cones can be knocked away.
+MAP_FROZEN_FACTS,约 640 × 600 m   ·   压实雪地   ·   自由漂移,About 640 × 600 m   ·   Packed snow   ·   Free drift
+INPUT_MOVE_FORWARD,油门前进,Accelerate
+INPUT_MOVE_BACKWARD,刹车 / 倒车,Brake / reverse
+INPUT_STEER_LEFT,向左转向,Steer left
+INPUT_STEER_RIGHT,向右转向,Steer right
+INPUT_DRIFT,起漂 / 收漂,Toggle drift
+INPUT_BOOST,氮气加速,Boost
+INPUT_AIM,自由瞄准,Free aim
+INPUT_FIRE,发射道具,Fire item
+INPUT_EQUIP,装配 / 卸下道具,Equip / unequip item
+INPUT_RESET,重置车辆,Reset vehicle
+INPUT_TWEAK,打开 / 关闭调参栏,Toggle tweak panel
+INPUT_TELEMETRY,开关遥测面板,Toggle telemetry
+INPUT_DRONE,切换无人机视角,Toggle drone camera
+INPUT_PAUSE,暂停菜单,Pause menu
+QUALITY_LOW,低,Low
+QUALITY_MEDIUM,中,Medium
+QUALITY_HIGH,高,High
+MENU_BUTTON_CLICK,按钮点击音,Button click
+HUD_CUSTOM_DEFAULT,我的默认,My default
+HUD_FACTORY_DEFAULT,出厂,Factory
+REBIND_MISSING_ACTION,找不到要修改的操作,The requested action does not exist
+REBIND_INVALID_INPUT,这个输入无法绑定，请换一个按键,This input cannot be bound. Choose another input.
+REBIND_FIXED_ARROW,方向键为固定驾驶键，不能绑定,Arrow keys are fixed driving inputs and cannot be rebound
+REBIND_SWAPPED,已与「%s」互换按键,Swapped the binding with %s
+MOUSE_LEFT,左键,Left click
+MOUSE_RIGHT,右键,Right click
+MOUSE_MIDDLE,中键,Middle click
+MOUSE_SIDE_1,侧键1,Mouse side 1
+MOUSE_SIDE_2,侧键2,Mouse side 2
+MOUSE_BUTTON,鼠标%d,Mouse %d
+DPAD_UP,十字↑,D-pad ↑
+DPAD_DOWN,十字↓,D-pad ↓
+DPAD_LEFT,十字←,D-pad ←
+DPAD_RIGHT,十字→,D-pad →
+HUD_STATE_READY,起漂就绪,Drift ready
+HUD_STATE_REVERSE_DRIFT,倒车漂移,Reverse drift
+HUD_STATE_OVERDRIFT,超载漂移,Overdrift
+HUD_STATE_DRIFTING,漂移中,Drifting
+HUD_STATE_RECOVERING,回正中,Recovering
+HUD_STATE_GRIP,抓地,Grip
+ITEM_GIANT_CANNON,巨型攻城炮,Giant siege cannon
+ITEM_UNEQUIPPED,（未装配）,(unequipped)
+ITEM_RELOADING,装填,Reloading
+ITEM_AIM_LEFT_CLICK,瞄准左键,left click to aim
+ITEM_READY,就绪,Ready
+HUD_FLUX,FLUX %d%%,FLUX %d%%
